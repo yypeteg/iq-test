@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#f3f5f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f151b" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="IQ Test">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>IQ reasoning test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f5f8;--panel:#fff;--ink:#16202a;--muted:#596878;--line:#d3dbe3;--accent:#1b5e8a;--accent-soft:#e2eef7;--on-accent:#fff;--ok:#1d7a4c;--bad:#b23c2c;--warn-bg:#fdf3e1;--display:"Newsreader",Georgia,serif;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f151b;--panel:#172029;--ink:#e6edf3;--muted:#92a2b2;--line:#2a3744;--accent:#6fb3e0;--accent-soft:#1b3347;--on-accent:#08202f;--ok:#58c58b;--bad:#ef8a7a;--warn-bg:#2d2616;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f151b;--panel:#172029;--ink:#e6edf3;--muted:#92a2b2;--line:#2a3744;--accent:#6fb3e0;--accent-soft:#1b3347;--on-accent:#08202f;--ok:#58c58b;--bad:#ef8a7a;--warn-bg:#2d2616;color-scheme:dark}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--body)}
+*{box-sizing:border-box}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+main{max-width:680px;margin:0 auto;padding:28px 16px 64px}
+h1{font:500 34px/1.15 var(--display);margin:0 0 12px;text-wrap:balance}
+h2{font:500 20px/1.25 var(--display);margin:28px 0 10px}
+p{margin:0 0 12px}
+.lead{font-size:17px;color:var(--ink)}
+.eyebrow{font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.mut,.note{color:var(--muted);font-size:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:4px 18px 10px;margin:16px 0}
+.card h2{margin-top:14px}
+.card ul{margin:0 0 8px;padding-left:20px}.card li{margin:0 0 8px}
+.card.warn{background:var(--warn-bg);padding:14px 18px 4px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:20px 0 8px}
+button{font:500 15px/1 var(--body);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 18px;cursor:pointer;min-height:44px}
+button:hover{border-color:var(--accent)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.pri{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+input[type=text]{font:400 18px/1 var(--body);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;min-height:44px;width:min(260px,100%)}
+.err{color:var(--bad);font-size:14px;margin:0}
+.lnk{background:none;border:0;padding:0 2px;min-height:32px;font:400 13px var(--body);color:var(--accent);text-decoration:underline}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+</style>
+<style>
+.hd{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--muted);margin-bottom:8px}
+.bar{height:6px;border-radius:3px;background:var(--line);position:relative;margin-bottom:24px}
+.bar i{display:block;height:100%;border-radius:3px;background:var(--accent)}
+.bar.tall{height:10px;border-radius:5px;margin-bottom:4px}
+.bar.tall b{position:absolute;top:-4px;width:2px;height:18px;background:var(--ink);transform:translateX(-1px)}
+.q{font-size:17px;margin:0 0 16px}
+.seq{font:500 26px/1.3 var(--display);letter-spacing:.02em;margin:0 0 16px}
+.mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,80px));gap:8px;margin:0 0 22px}
+.mcell{background:var(--panel);border:1px solid var(--line);border-radius:8px;display:flex;align-items:center;justify-content:center;aspect-ratio:1;padding:4px}
+.mcell svg{max-width:100%;height:auto}
+.q-cell span{font:500 28px var(--display);color:var(--muted)}
+.tgt{display:flex;flex-direction:column;gap:6px;width:120px;margin:0 0 22px}
+.tgt .cap{font-size:13px;color:var(--muted)}
+.og6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:380px}
+.og4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:560px}
+.ogl{display:grid;gap:10px}
+@media (max-width:460px){.og4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font-weight:400;font-size:16px;line-height:1.4;padding:12px 14px;border-radius:8px}
+.opt.vis{flex-direction:column;justify-content:center;gap:4px;padding:8px 6px}
+.opt .lt{font-size:12px;font-weight:500;color:var(--muted);min-width:14px}
+.opt.vis .lt{align-self:flex-start;margin-left:4px}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 1px var(--accent)}
+.digbox{min-height:140px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:8px}
+.dig{font:500 88px/1 var(--display);width:100%;text-align:center}
+</style>
+<style>
+.big{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin:0 0 18px}
+.big .num{font:500 84px/1 var(--display);font-variant-numeric:tabular-nums}
+.big .band{font-size:18px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:0 0 14px}
+.stats div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.stats .k{font-size:13px;color:var(--muted)}
+.stats .v{font:500 20px/1.2 var(--display);font-variant-numeric:tabular-nums}
+.prow{margin:0 0 16px}
+.plab{display:flex;justify-content:space-between;margin-bottom:6px}
+.ptag{font-size:13px;color:var(--muted);margin:0}
+.ptag.up{color:var(--ok)}.ptag.dn{color:var(--bad)}
+.hl{list-style:none;padding:0!important;margin:0 0 10px}.hl li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}.hl li:last-child{border-bottom:0}.hl .hv{font-variant-numeric:tabular-nums;font-weight:500}
+.rvl details{background:var(--panel);border:1px solid var(--line);border-radius:8px;margin:0 0 8px;padding:10px 14px}
+.rvl summary{cursor:pointer;font-weight:500;font-size:15px}
+.rv{margin-top:10px;font-size:15px}
+</style>
+<main id="app"></main>
+<script>
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function shuffle(arr,rng){for(let i=arr.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];}return arr;}
+
+const L1=(r,c)=>(r+c)%3, L2=(r,c)=>(r+2*c)%3, ROW=(r,c)=>r, COL=(r,c)=>c;
+const SUMT=[[1,1,2],[1,2,3],[2,1,3]], DIFT=[[3,1,2],[2,1,1],[3,2,1]], XORT=[[1,0,1],[0,1,1],[1,1,0]];
+const SUM=(r,c)=>SUMT[r][c]-1, DIF=(r,c)=>DIFT[r][c]-1, XOR=(r,c)=>XORT[r][c];
+const SUMT2=[[2,1,3],[1,1,2],[1,2,3]], DIFT2=[[2,1,1],[3,2,1],[3,1,2]], XORT2=[[0,1,1],[1,1,0],[1,0,1]];
+const SUM2=(r,c)=>SUMT2[r][c]-1, DIF2=(r,c)=>DIFT2[r][c]-1, XOR2=(r,c)=>XORT2[r][c];
+SUM2.tag='sum';DIF2.tag='dif';XOR2.tag='xor';
+L1.tag='latin';L2.tag='latin';ROW.tag='row';COL.tag='col';SUM.tag='sum';DIF.tag='dif';XOR.tag='xor';
+
+const MDEF={shape:0,fill:0,size:1,count:0,mark:0};
+const MDOM={shape:3,fill:3,size:3,count:3,mark:2};
+const MNAME={shape:'shape',fill:'shading',size:'size',count:'number of shapes',mark:'corner dot'};
+
+function mval(spec,k,r,c){const s=spec[k];if(typeof s==='number')return s;const v=s[0](r,c);return s[1]?s[1][v]:v;}
+function mfig(spec,r,c){const o={};Object.keys(MDEF).forEach(k=>{o[k]=mval(spec,k,r,c);});return o;}
+function mvaries(spec,k){return typeof spec[k]!=='number';}
+function msig(f){return [f.shape,f.fill,f.size,f.count,f.mark].join('');}
+
+function mdescribe(spec){
+  const out=[];
+  Object.keys(MDEF).forEach(k=>{
+    const s=spec[k];
+    if(typeof s==='number')return;
+    const t=s[0].tag,n=MNAME[k];
+    if(t==='row')out.push('The '+n+' stays the same along each row and changes from one row to the next.');
+    else if(t==='col')out.push('The '+n+' steps through its three values from the left column to the right column, the same in every row.');
+    else if(t==='latin')out.push('The '+n+' uses each of its three values exactly once in every row and every column.');
+    else if(t==='sum')out.push('The '+n+' in the third column equals the first two columns added together.');
+    else if(t==='dif')out.push('The '+n+' in the third column equals the first column minus the second.');
+    else if(t==='xor')out.push('The '+n+' shows in the third column only when exactly one of the first two cells has it.');
+  });
+  return out.join(' ');
+}
+
+function mdistractors(spec,ans,rng){
+  const allowed=['shape','fill'];
+  ['size','count','mark'].forEach(k=>{if(mvaries(spec,k))allowed.push(k);});
+  const singles=[],doubles=[];
+  allowed.forEach(k=>{for(let v=0;v<MDOM[k];v++)if(v!==ans[k]){const f=Object.assign({},ans);f[k]=v;singles.push(f);}});
+  for(let i=0;i<allowed.length;i++)for(let j=i+1;j<allowed.length;j++){
+    const a=allowed[i],b=allowed[j];
+    for(let u=0;u<MDOM[a];u++)for(let v=0;v<MDOM[b];v++)if(u!==ans[a]&&v!==ans[b]){const f=Object.assign({},ans);f[a]=u;f[b]=v;doubles.push(f);}
+  }
+  shuffle(singles,rng);shuffle(doubles,rng);
+  return singles.concat(doubles).slice(0,5);
+}
+
+const MSPEC=[
+  {b:-2.3,s:{fill:[COL]}},
+  {b:-1.9,s:{shape:[ROW]}},
+  {b:-1.6,s:{shape:[ROW],count:[COL]}},
+  {b:-1.3,s:{size:[COL],fill:[ROW]}},
+  {b:-1.0,s:{shape:[L1],fill:1}},
+  {b:-0.7,s:{shape:[ROW],fill:[L1]}},
+  {b:-0.4,s:{count:[SUM],shape:[ROW],fill:1}},
+  {b:0.0,s:{shape:[L1],fill:[L2]}},
+  {b:0.5,s:{count:[SUM],fill:[L1],shape:[ROW]}},
+  {b:0.8,s:{size:[L1],shape:[L2],fill:[ROW]}},
+  {b:1.1,s:{count:[DIF],shape:[L1],fill:[L2]}},
+  {b:1.3,s:{size:[L1],shape:[L2],mark:[XOR],fill:1}},
+  {b:1.8,s:{count:[SUM],fill:[L1,[2,0,1]],shape:[L2,[1,2,0]],mark:[XOR]}},
+  {b:2.1,s:{count:[DIF],fill:[L2,[1,2,0]],shape:[L1,[2,0,1]],mark:[XOR]}}
+];
+
+const MSPEC_B=[
+  {b:-2.3,s:{size:[COL]}},
+  {b:-1.9,s:{fill:[ROW]}},
+  {b:-1.6,s:{count:[COL],fill:[ROW]}},
+  {b:-1.3,s:{shape:[COL],size:[ROW]}},
+  {b:-1.0,s:{fill:[L1],shape:2}},
+  {b:-0.7,s:{size:[L1],shape:[ROW]}},
+  {b:-0.4,s:{count:[DIF2],fill:[ROW]}},
+  {b:0.0,s:{shape:[L2,[2,0,1]],fill:[L1]}},
+  {b:0.5,s:{count:[SUM2],shape:[L1],fill:[ROW]}},
+  {b:0.8,s:{size:[L2],fill:[L1],shape:[ROW]}},
+  {b:1.1,s:{count:[SUM2],shape:[L2],fill:[L1,[1,2,0]]}},
+  {b:1.3,s:{size:[L2],shape:[L1],mark:[XOR2],fill:2}},
+  {b:1.8,s:{count:[DIF2],fill:[L2],shape:[L1,[1,0,2]],mark:[XOR2]}},
+  {b:2.1,s:{count:[SUM2],fill:[L2,[2,1,0]],shape:[L1,[0,2,1]],mark:[XOR2]}}
+];
+
+function buildMatrix(def,i,form){
+  const spec=Object.assign({},MDEF,def.s);
+  const rng=mulberry32((form==='B'?7000:1000)+i*37);
+  const grid=[];
+  for(let r=0;r<3;r++)for(let c=0;c<3;c++)grid.push(mfig(spec,r,c));
+  const ans=grid[8];
+  const ds=mdistractors(spec,ans,rng);
+  const opts=shuffle([ans].concat(ds),rng);
+  const key=opts.findIndex(f=>msig(f)===msig(ans));
+  return {id:'M'+(i+1)+(form==='B'?'B':''),form:form,sec:'matrix',type:'matrix',stem:'Which figure completes the grid?',spec:spec,grid:grid.slice(0,8),countVaries:mvaries(spec,'count'),opts:opts,key:key,a:1.2,b:def.b,c:1/6,why:mdescribe(spec)};
+}
+
+function norm(cells){const mx=Math.min.apply(null,cells.map(c=>c[0])),my=Math.min.apply(null,cells.map(c=>c[1]));return cells.map(c=>[c[0]-mx,c[1]-my]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]);}
+function skey(cells){return norm(cells).map(c=>c.join(',')).join(';');}
+function rot90(cells){return norm(cells.map(p=>[-p[1],p[0]]));}
+function refl(cells){return norm(cells.map(p=>[-p[0],p[1]]));}
+function rotations(cells){const o=[norm(cells)];for(let i=0;i<3;i++)o.push(rot90(o[i]));return o;}
+function extent(cells){return [Math.max.apply(null,cells.map(c=>c[0]))+1,Math.max.apply(null,cells.map(c=>c[1]))+1];}
+function connected(cells){
+  const set=new Set(cells.map(c=>c.join(',')));const seen=new Set([cells[0].join(',')]);const st=[cells[0]];
+  while(st.length){const p=st.pop();[[1,0],[-1,0],[0,1],[0,-1]].forEach(d=>{const q=[p[0]+d[0],p[1]+d[1]],k=q.join(',');if(set.has(k)&&!seen.has(k)){seen.add(k);st.push(q);}});}
+  return seen.size===cells.length;
+}
+function genShape(rng,n,G){
+  for(let t=0;t<5000;t++){
+    const set=[[Math.floor(rng()*G),Math.floor(rng()*G)]];
+    let guard=0;
+    while(set.length<n&&guard++<500){
+      const b=set[Math.floor(rng()*set.length)];
+      const d=[[1,0],[-1,0],[0,1],[0,-1]][Math.floor(rng()*4)];
+      const c=[b[0]+d[0],b[1]+d[1]];
+      if(c[0]<0||c[1]<0||c[0]>=G||c[1]>=G)continue;
+      if(set.some(s=>s[0]===c[0]&&s[1]===c[1]))continue;
+      set.push(c);
+    }
+    if(set.length<n)continue;
+    const s=norm(set),e=extent(s);
+    if(e[0]<3||e[1]<3||e[0]>G||e[1]>G)continue;
+    const rs=rotations(s),ks=rs.map(skey);
+    if(new Set(ks).size<4)continue;
+    if(ks.indexOf(skey(refl(s)))>=0)continue;
+    return s;
+  }
+  return null;
+}
+function moveCell(shape,rng){
+  for(let t=0;t<300;t++){
+    const i=Math.floor(rng()*shape.length);
+    const rest=shape.filter((_,j)=>j!==i);
+    if(!connected(rest))continue;
+    const b=rest[Math.floor(rng()*rest.length)];
+    const d=[[1,0],[-1,0],[0,1],[0,-1]][Math.floor(rng()*4)];
+    const c=[b[0]+d[0],b[1]+d[1]];
+    if(rest.some(s=>s[0]===c[0]&&s[1]===c[1]))continue;
+    if(c[0]===shape[i][0]&&c[1]===shape[i][1])continue;
+    const out=norm(rest.concat([c]));
+    return out;
+  }
+  return null;
+}
+function buildRot(seed,n,G,kinds,b,id){
+  for(let tr=0;tr<400;tr++){
+    const rng=mulberry32(seed*101+tr);
+    const s=genShape(rng,n,G);
+    if(!s)continue;
+    const rs=rotations(s),rk=new Set(rs.map(skey));
+    const k=1+Math.floor(rng()*3);
+    const correct=rs[k];
+    const opts=[correct];
+    let ok=true;
+    for(const kind of kinds){
+      let d=null;
+      if(kind==='m'){d=rotations(refl(s))[Math.floor(rng()*4)];}
+      else{const m=moveCell(rng()<0.5?correct:rs[Math.floor(rng()*4)],rng);if(m&&!rk.has(skey(m)))d=m;}
+      if(!d||opts.some(o=>skey(o)===skey(d))){ok=false;break;}
+      opts.push(d);
+    }
+    if(!ok)continue;
+    const order=shuffle(opts.map((_,i)=>i),rng);
+    const sh=order.map(i=>opts[i]);
+    const key=order.indexOf(0);
+    return {id:id,sec:'spatial',type:'rot',stem:'Which option shows the target shape turned (rotated), not flipped over?',target:s,G:G,opts:sh,key:key,a:0.9,b:b,c:0.25,why:'The correct option is the target turned by '+(k*90)+' degrees. The other options are mirror images or have one square moved.'};
+  }
+  return null;
+}
+
+function txt(id,sec,stem,opts,b,a,c,why){return {id:id,sec:sec,type:'text',stem:stem,opts:opts,key:0,a:a,b:b,c:c,why:why};}
+function num(id,sec,stem,ans,b,why,tol,seq){return {id:id,sec:sec,type:'num',stem:stem,seq:seq||null,ans:ans,tol:tol||1e-9,a:1.1,b:b,c:0.02,why:why};}
+
+const ITEMS=[];
+MSPEC.forEach((d,i)=>ITEMS.push(buildMatrix(d,i,'A')));
+
+const VERBAL=[
+  txt('V1','verbal','Choose the word or phrase closest in meaning to “frugal”.',['Careful with money','Quick to anger','Easily amused','Physically weak','Slow to decide'],-1.5,1.0,0.2,'Frugal means economical and careful about spending.'),
+  txt('V2','verbal','Barometer is to air pressure as odometer is to …',['Distance traveled','Speed','Fuel level','Engine heat','Direction'],-0.9,1.0,0.2,'A barometer measures air pressure; an odometer measures distance traveled.'),
+  txt('V3','verbal','All painters are dreamers. No dreamers are accountants. Which statement must be true?',['No painters are accountants.','Some painters are accountants.','All accountants are painters.','All dreamers are painters.'],-0.5,1.0,0.25,'Painters sit inside the group of dreamers, and dreamers and accountants do not overlap, so painters and accountants do not overlap.'),
+  txt('V4','verbal','Verbose is to concise as opaque is to …',['Transparent','Dark','Thick','Solid','Hidden'],-0.3,1.0,0.2,'Verbose and concise are opposites, and so are opaque and transparent.'),
+  txt('V5','verbal','Choose the word or phrase closest in meaning to “pernicious”.',['Gradually and seriously harmful','Wildly popular','Mildly annoying','Overly ambitious','Strictly fair'],0.4,1.0,0.2,'Pernicious describes something that causes serious harm, often in a subtle or gradual way.'),
+  txt('V6','verbal','Benevolent is to malevolent as lavish is to …',['Meager','Wealthy','Generous','Costly','Quiet'],0.6,1.0,0.2,'Benevolent and malevolent are opposites. The opposite of lavish (abundant, extravagant) is meager.'),
+  txt('V7','verbal','Choose the word or phrase closest in meaning to “sanguine”.',['Cheerfully optimistic','Quietly angry','Easily tired','Deeply suspicious','Carefully organized'],0.8,1.0,0.2,'Sanguine means optimistic, especially when things look difficult.'),
+  txt('V8','verbal','Ava says: “Ben is lying.” Ben says: “Cal is lying.” Cal says: “Ava and Ben are both lying.” Each person either always tells the truth or always lies. Who is telling the truth?',['Only Ava','Only Ben','Only Cal','Ava and Cal'],0.9,1.0,0.25,'If Cal were truthful, Ava and Ben would both be lying. But Ava lying means Ben is not lying, a contradiction. So Cal lies, which makes Ben truthful, which makes Ava a liar.'),
+  txt('V9','verbal','Prologue is to epilogue as overture is to …',['Finale','Opera','Intermission','Rehearsal','Melody'],1.0,1.0,0.2,'A prologue opens a story and an epilogue closes it. An overture opens a musical work and a finale closes it.'),
+  txt('V10','verbal','Choose the word or phrase closest in meaning to “recalcitrant”.',['Stubbornly resistant to control','Eager to please','Prone to repeating','Quick to forgive','Hard to see'],1.2,1.0,0.2,'Recalcitrant means stubbornly uncooperative or defiant of authority.'),
+  txt('V11','verbal','On an island, knights always tell the truth and knaves always lie. You meet two islanders, A and B. A says: “We are both knaves.” What are A and B?',['A is a knave and B is a knight','A is a knight and B is a knave','Both are knaves','Both are knights'],1.2,1.0,0.25,'If A were a knight, the statement would be true and A would be a knave, a contradiction. So A is a knave and the statement is false, meaning they are not both knaves, so B is a knight.'),
+  txt('V12','verbal','Choose the word or phrase closest in meaning to “perspicacious”.',['Having keen insight','Sweating heavily','Overly talkative','Easily persuaded','Sharply critical'],1.7,1.0,0.2,'Perspicacious means mentally sharp and quick to see the truth of a situation.')
+];
+VERBAL.forEach(v=>{v.form='A';ITEMS.push(v);});
+
+const QUANT=[
+  num('N1','quant','What number comes next?',17,-2.3,'Add 3 each time.',0,'5, 8, 11, 14, ?'),
+  num('N2','quant','A jacket normally costs $40 and is on sale for 25% off. What is the sale price in dollars?',30,-1.8,'25% of 40 is 10, so the price is 30.'),
+  num('N3','quant','What number comes next?',37,-1.0,'Each term is a square plus 1: 1+1, 4+1, 9+1, 16+1, 25+1, so the next is 36+1 = 37.',0,'2, 5, 10, 17, 26, ?'),
+  num('N4','quant','What number comes next?',33,-0.3,'The gaps double: +1, +2, +4, +8, so the next gap is +16 and 17 + 16 = 33.',0,'2, 3, 5, 9, 17, ?'),
+  num('N5','quant','Pipe A can fill a tank in 12 hours. Pipe B can fill the same tank in 4 hours. With both pipes open, how many hours does it take to fill the tank?',3,-0.2,'Per hour they fill 1/12 + 1/4 = 4/12 = 1/3 of the tank, so it takes 3 hours.'),
+  num('N6','quant','A price of $50 is raised by 20%. The new price is then reduced by 20%. What is the final price in dollars?',48,0.0,'50 x 1.2 = 60, then 60 x 0.8 = 48.'),
+  num('N7','quant','A snail at the bottom of a 10 m well climbs 3 m each day and slides back 2 m each night. On which day does it first reach the top?',8,0.4,'It nets 1 m per full day and night, so it is at 7 m after seven days. On day 8 it climbs 3 m and reaches 10 m.'),
+  num('N8','quant','What number comes next?',24,0.4,'Two interleaved sequences each double: 2, 4, 8, 16 and 3, 6, 12, 24.',0,'2, 3, 4, 6, 8, 12, 16, ?'),
+  num('N9','quant','What number comes next?',132,0.9,'Terms are 1x2, 3x4, 5x6, 7x8, 9x10, so the next is 11x12 = 132.',0,'2, 12, 30, 56, 90, ?'),
+  num('N10','quant','A bag holds 4 red and 6 blue marbles. You draw two marbles without looking and without putting the first back. What is the chance, as a percentage rounded to the nearest whole number, that both are red?',13,1.1,'(4/10) x (3/9) = 12/90, about 13.3%, which rounds to 13.',0.5),
+  num('N11','quant','What number comes next?',42,1.3,'The gaps are 1, 2, 4, 7, 11, and those gaps grow by 1, 2, 3, 4, so the next gap is 16 and 26 + 16 = 42.',0,'1, 2, 4, 8, 15, 26, ?'),
+  num('N12','quant','What number comes next?',343,1.5,'Odd positions are cubes (1, 27, 125) and even positions are squares (4, 16, 36). The next is 7 cubed = 343.',0,'1, 4, 27, 16, 125, 36, ?')
+];
+QUANT.forEach(v=>{v.form='A';ITEMS.push(v);});
+
+const ROTS=[
+  buildRot(1,5,4,['m','m','m'],-1.6,'S1'),
+  buildRot(2,6,4,['m','m','m'],-1.0,'S2'),
+  buildRot(3,6,5,['m','m','v'],-0.4,'S3'),
+  buildRot(4,7,5,['m','v','v'],0.2,'S4'),
+  buildRot(5,8,5,['m','v','v'],0.8,'S5'),
+  buildRot(6,9,6,['v','v','m'],1.4,'S6')
+];
+ROTS.forEach(v=>{v.form='A';ITEMS.push(v);});
+ITEMS.push(num('S7','spatial','A 4 × 4 × 4 cube is painted red on all six faces, then cut into 64 equal small cubes. How many of the small cubes have exactly two red faces?',24,0.2,'Only edge cubes that are not corners have exactly two painted faces. A cube has 12 edges, and each edge has 4 − 2 = 2 such cubes, so 12 x 2 = 24.'));
+ITEMS.push(num('S8','spatial','A 5 × 5 × 5 cube is painted red on all six faces, then cut into 125 equal small cubes. How many of the small cubes have exactly one red face?',54,0.9,'Each face has a 3 × 3 block of cubes that are not on an edge, so 6 x 9 = 54.'));
+
+const SPAN=[[3,-1.8],[4,-1.1],[5,-0.4],[6,0.4],[7,1.2],[8,2.0]];
+SPAN.forEach((s,i)=>ITEMS.push({id:'W'+(i+1),sec:'memory',type:'dig',len:s[0],a:0.8,b:s[1],c:0.02,why:'Backward digit span of length '+s[0]+'.'}));
+ITEMS.forEach(i=>{if(!i.form)i.form='A';});
+
+function pushB(it){it.form='B';ITEMS.push(it);}
+MSPEC_B.forEach((d,i)=>ITEMS.push(buildMatrix(d,i,'B')));
+[
+  txt('V1B','verbal','Choose the word or phrase closest in meaning to “candid”.',['Honest and direct','Hidden from view','Easily embarrassed','Very polite','Slightly confused'],-1.5,1.0,0.2,'Candid means frank and open, even when the truth is uncomfortable.'),
+  txt('V2B','verbal','Thermometer is to temperature as compass is to …',['Direction','Distance','Weather','Magnetism','Map'],-0.9,1.0,0.2,'A thermometer measures temperature; a compass shows direction.'),
+  txt('V3B','verbal','All poets are readers. No readers are bored. Which statement must be true?',['No poets are bored.','Some poets are bored.','All bored people are poets.','All readers are poets.'],-0.5,1.0,0.25,'Poets sit inside the group of readers, and readers and bored people do not overlap, so poets and bored people do not overlap.'),
+  txt('V4B','verbal','Expand is to contract as ascend is to …',['Descend','Climb','Rise','Reach','Stop'],-0.3,1.0,0.2,'Expand and contract are opposites, and so are ascend and descend.'),
+  txt('V5B','verbal','Choose the word or phrase closest in meaning to “ubiquitous”.',['Found everywhere','Extremely rare','Very old','Hard to understand','Unusually loud'],0.4,1.0,0.2,'Ubiquitous describes something that seems to be present everywhere at once.'),
+  txt('V6B','verbal','Reluctant is to eager as scarce is to …',['Abundant','Valuable','Rare','Expensive','Hidden'],0.5,1.0,0.2,'Reluctant and eager are opposites. The opposite of scarce is abundant.'),
+  txt('V7B','verbal','Choose the word or phrase closest in meaning to “laconic”.',['Using very few words','Easily angered','Full of energy','Fond of travel','Quietly sad'],0.8,1.0,0.2,'Laconic describes someone who speaks briefly and to the point.'),
+  txt('V8B','verbal','Ava says: “Ben and Cal are both telling the truth.” Ben says: “Ava is lying.” Cal says: “Ben is lying.” Each person either always tells the truth or always lies. Who is telling the truth?',['Only Ava','Only Ben','Only Cal','Ben and Cal'],0.9,1.0,0.25,'Ben and Cal contradict each other, and so do Ben and Ava, so Ava and Cal are the same type. If both told the truth, Ben would be truthful (Ava says so) and a liar (Cal says so), which is impossible. So Ava and Cal both lie, and Ben, who says Ava is lying, is the truthful one.'),
+  txt('V9B','verbal','Annual is to perennial as temporary is to …',['Permanent','Brief','Seasonal','Recurring','Ancient'],1.0,1.0,0.2,'An annual plant lasts one season while a perennial lasts for years. Likewise, temporary means short-lived and its opposite is permanent.'),
+  txt('V10B','verbal','Choose the word or phrase closest in meaning to “obdurate”.',['Stubbornly unyielding','Politely distant','Eagerly generous','Gently persuasive','Barely visible'],1.3,1.0,0.2,'Obdurate means hardened in attitude and not willing to change.'),
+  txt('V11B','verbal','On an island, knights always tell the truth and knaves always lie. You meet two islanders, A and B. A says: “At least one of us is a knave.” What are A and B?',['A is a knight and B is a knave','A is a knave and B is a knight','Both are knights','Both are knaves'],1.1,1.0,0.25,'If A were a knave, the statement would be false, meaning neither is a knave, a contradiction. So A is a knight, the statement is true, and the knave must be B.'),
+  txt('V12B','verbal','Choose the word or phrase closest in meaning to “inimical”.',['Hostile or harmful','Friendly and warm','Unimportant','Lasting a long time','Hard to believe'],1.7,1.0,0.2,'Inimical means unfriendly, hostile, or likely to cause harm.')
+].forEach(pushB);
+[
+  num('N1B','quant','What number comes next?',27,-2.3,'Add 5 each time.',0,'7, 12, 17, 22, ?'),
+  num('N2B','quant','A pair of shoes normally costs $80 and is on sale for 30% off. What is the sale price in dollars?',56,-1.8,'30% of 80 is 24, so the price is 56.'),
+  num('N3B','quant','What number comes next?',43,-1.0,'The gaps grow by 2: +4, +6, +8, +10, so the next gap is +12 and 31 + 12 = 43.',0,'3, 7, 13, 21, 31, ?'),
+  num('N4B','quant','What number comes next?',34,-0.3,'The gaps double: +1, +2, +4, +8, so the next gap is +16 and 18 + 16 = 34.',0,'3, 4, 6, 10, 18, ?'),
+  num('N5B','quant','Pipe A can fill a tank in 10 hours. Pipe B can fill the same tank in 15 hours. With both pipes open, how many hours does it take to fill the tank?',6,-0.2,'Per hour they fill 1/10 + 1/15 = 3/30 + 2/30 = 5/30 = 1/6 of the tank, so it takes 6 hours.'),
+  num('N6B','quant','A price of $80 is lowered by 25%. The new price is then raised by 25%. What is the final price in dollars?',75,0.0,'80 x 0.75 = 60, then 60 x 1.25 = 75.'),
+  num('N7B','quant','A frog at the bottom of a 12 m well climbs 4 m each day and slides back 3 m each night. On which day does it first reach the top?',9,0.4,'It nets 1 m per full day and night, so it is at 8 m after eight days. On day 9 it climbs 4 m and reaches 12 m.'),
+  num('N8B','quant','What number comes next?',16,0.4,'Two interleaved sequences each double: 3, 6, 12, 24 and 2, 4, 8, 16.',0,'3, 2, 6, 4, 12, 8, 24, ?'),
+  num('N9B','quant','What number comes next?',156,0.9,'Terms are 2x3, 4x5, 6x7, 8x9, 10x11, so the next is 12x13 = 156.',0,'6, 20, 42, 72, 110, ?'),
+  num('N10B','quant','A bag holds 5 red and 5 blue marbles. You draw two marbles without looking and without putting the first back. What is the chance, as a percentage rounded to the nearest whole number, that both are red?',22,1.1,'(5/10) x (4/9) = 20/90, about 22.2%, which rounds to 22.',0.5),
+  num('N11B','quant','What number comes next?',57,1.3,'The gaps are 1, 3, 6, 10, 15 (they grow by 2, 3, 4, 5), so the next gap is 21 and 36 + 21 = 57.',0,'1, 2, 5, 11, 21, 36, ?'),
+  num('N12B','quant','What number comes next?',24,1.5,'Odd positions are cubes (8, 27, 64, 125). Even positions are squares minus 1 (3, 8, 15), so the next is 25 - 1 = 24.',0,'8, 3, 27, 8, 64, 15, 125, ?')
+].forEach(pushB);
+[
+  buildRot(11,5,4,['m','m','m'],-1.6,'S1B'),
+  buildRot(12,6,4,['m','m','m'],-1.0,'S2B'),
+  buildRot(13,6,5,['m','v','m'],-0.4,'S3B'),
+  buildRot(14,7,5,['v','m','v'],0.2,'S4B'),
+  buildRot(15,8,5,['v','m','v'],0.8,'S5B'),
+  buildRot(16,9,6,['v','m','v'],1.4,'S6B'),
+  num('S7B','spatial','A 5 × 5 × 5 cube is painted red on all six faces, then cut into 125 equal small cubes. How many of the small cubes have exactly two red faces?',36,0.2,'Only edge cubes that are not corners have exactly two painted faces. A cube has 12 edges, and each edge has 5 − 2 = 3 such cubes, so 12 x 3 = 36.'),
+  num('S8B','spatial','A 6 × 6 × 6 cube is painted red on all six faces, then cut into 216 equal small cubes. How many of the small cubes have exactly one red face?',96,0.9,'Each face has a 4 × 4 block of cubes that are not on an edge, so 6 x 16 = 96.')
+].forEach(pushB);
+SPAN.forEach((s,i)=>pushB({id:'W'+(i+1)+'B',sec:'memory',type:'dig',len:s[0],a:0.8,b:s[1],c:0.02,why:'Backward digit span of length '+s[0]+'.'}));
+
+const SECTIONS=[
+  {id:'matrix',name:'Matrix reasoning',blurb:'Each grid follows hidden rules across its rows and columns. Choose the figure that completes the empty bottom-right cell. Look at one feature at a time: shape, shading, size, number, and any small corner dot.'},
+  {id:'verbal',name:'Verbal reasoning',blurb:'Word meanings, analogies, and logic puzzles written in words. Pick the best answer in each.'},
+  {id:'quant',name:'Number reasoning',blurb:'Number patterns and word problems. Type your answer as a number. Use scratch paper if you like, but no calculator.'},
+  {id:'spatial',name:'Spatial reasoning',blurb:'Turn shapes in your mind, and count cubes in a painted block. For the shape questions, flipped (mirror-image) shapes are wrong; only a turned shape is a match.'},
+  {id:'memory',name:'Working memory',blurb:'Digits appear one at a time. When they stop, type them back in reverse order, last digit first. There are six rounds, getting longer each time.'}
+];
+
+function ordered(form){
+  const out=[];
+  const pool=(form===undefined||form===null||form==='A'||form==='B')?ITEMS.filter(i=>i.form===(form||'A')):(String(form).charAt(0)==='X'?genMix(parseInt(String(form).slice(1),10)):genForm(parseInt(form,10)));
+  SECTIONS.forEach(s=>{
+    const list=pool.filter(i=>i.sec===s.id);
+    list.sort((x,y)=>x.b-y.b);
+    list.forEach(i=>out.push(i));
+  });
+  return out;
+}
+
+function pcorrect(it,th){return it.c+(1-it.c)/(1+Math.exp(-it.a*(th-it.b)));}
+function estimate(items,scores,priorMean,priorSd){
+  const pm=priorMean===undefined?0:priorMean,ps=priorSd===undefined?1:priorSd;
+  const grid=[],lp=[];
+  for(let t=-4;t<=4.0001;t+=0.05){
+    let l=-0.5*((t-pm)/ps)*((t-pm)/ps);
+    for(let i=0;i<items.length;i++){
+      if(scores[i]===null||scores[i]===undefined)continue;
+      const p=pcorrect(items[i],t);
+      l+=scores[i]?Math.log(p):Math.log(1-p);
+    }
+    grid.push(t);lp.push(l);
+  }
+  const mx=Math.max.apply(null,lp);
+  const w=lp.map(l=>Math.exp(l-mx));
+  const sw=w.reduce((a,b)=>a+b,0);
+  let m=0;for(let i=0;i<grid.length;i++)m+=grid[i]*w[i]/sw;
+  let v=0;for(let i=0;i<grid.length;i++)v+=(grid[i]-m)*(grid[i]-m)*w[i]/sw;
+  return {theta:m,sd:Math.sqrt(v)};
+}
+function iqFrom(est){
+  const iq=100+15*est.theta;
+  const sd=Math.sqrt(Math.pow(15*est.sd,2)+25);
+  return {iq:iq,lo:iq-1.645*sd,hi:iq+1.645*sd,sd:sd};
+}
+function normCdf(z){const s=z<0?-1:1,x=Math.abs(z)/Math.SQRT2,t=1/(1+0.3275911*x);const y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x);return 0.5*(1+s*y);}
+
+
+function pick(a,rng){return a[Math.floor(rng()*a.length)];}
+function take(a,rng){return a.splice(Math.floor(rng()*a.length),1)[0];}
+const MB=[-2.3,-1.9,-1.6,-1.3,-1.0,-0.7,-0.4,0.0,0.5,0.8,1.1,1.3,1.8,2.1];
+
+function gRule(kind,attr,rng){
+  const ord=(attr==='size'||attr==='count'||attr==='fill');
+  const pp=function(){return ord?(rng()<0.5?[0,1,2]:[2,1,0]):shuffle([0,1,2],rng);};
+  if(kind==='ROW')return [ROW,pp()];
+  if(kind==='COL')return [COL,pp()];
+  if(kind==='L1')return [L1,shuffle([0,1,2],rng)];
+  return [L2,shuffle([0,1,2],rng)];
+}
+function gTable(kind,rng){
+  const rows=kind==='sum'?[[1,1,2],[1,2,3],[2,1,3]]:kind==='dif'?[[3,1,2],[2,1,1],[3,2,1]]:[[1,0,1],[0,1,1],[1,1,0]];
+  shuffle(rows,rng);
+  const off=kind==='xor'?0:1;
+  const f=function(r,c){return rows[r][c]-off;};
+  f.tag=kind;
+  return [f];
+}
+function genMatrixSpec(t,rng){
+  const four=['shape','fill','size','count'],three=['shape','fill','size'],two=['shape','fill'];
+  const sel=function(list,k){const l=list.slice(),o=[];for(let i=0;i<k;i++)o.push(take(l,rng));return o;};
+  for(let tries=0;tries<200;tries++){
+    const S={};
+    if(t===1){const a=pick(four,rng);S[a]=gRule('COL',a,rng);}
+    else if(t===2){const a=pick(four,rng);S[a]=gRule('ROW',a,rng);}
+    else if(t===3||t===4){const p=sel(four,2);S[p[0]]=gRule(t===3?'COL':'ROW',p[0],rng);S[p[1]]=gRule(t===3?'ROW':'COL',p[1],rng);}
+    else if(t===5){const a=pick(four,rng);S[a]=gRule(pick(['L1','L2'],rng),a,rng);}
+    else if(t===6){const p=sel(four,2);S[p[0]]=gRule(pick(['L1','L2'],rng),p[0],rng);S[p[1]]=gRule(pick(['ROW','COL'],rng),p[1],rng);}
+    else if(t===7){const b=pick(two,rng);S.count=gTable(pick(['sum','dif'],rng),rng);S[b]=gRule(pick(['ROW','COL'],rng),b,rng);}
+    else if(t===8){const p=sel(four,2);S[p[0]]=gRule('L1',p[0],rng);S[p[1]]=gRule('L2',p[1],rng);}
+    else if(t===9){const p=sel(two,2);S.count=gTable(pick(['sum','dif'],rng),rng);S[p[0]]=gRule(pick(['L1','L2'],rng),p[0],rng);S[p[1]]=gRule(pick(['ROW','COL'],rng),p[1],rng);}
+    else if(t===10){const p=sel(three,3);S[p[0]]=gRule('L1',p[0],rng);S[p[1]]=gRule('L2',p[1],rng);S[p[2]]=gRule(pick(['ROW','COL'],rng),p[2],rng);}
+    else if(t===11){const p=sel(two,2);S.count=gTable(pick(['sum','dif'],rng),rng);S[p[0]]=gRule('L1',p[0],rng);S[p[1]]=gRule('L2',p[1],rng);}
+    else if(t===12){const p=sel(three,2);S.mark=gTable('xor',rng);S[p[0]]=gRule('L1',p[0],rng);S[p[1]]=gRule('L2',p[1],rng);}
+    else{const p=sel(two,2);S.count=gTable(t===13?'sum':'dif',rng);S.mark=gTable('xor',rng);S[p[0]]=gRule('L1',p[0],rng);S[p[1]]=gRule('L2',p[1],rng);}
+    if(S.size&&S.count)continue;
+    if(S.shape===undefined)S.shape=Math.floor(rng()*3);
+    if(S.fill===undefined)S.fill=Math.floor(rng()*3);
+    if(S.size===undefined)S.size=S.count?1:Math.floor(rng()*3);
+    if(S.count===undefined)S.count=0;
+    if(S.mark===undefined)S.mark=0;
+    return S;
+  }
+  return null;
+}
+function matrixFromSpec(spec,b,id,rng){
+  const grid=[];
+  for(let r=0;r<3;r++)for(let c=0;c<3;c++)grid.push(mfig(spec,r,c));
+  const ans=grid[8];
+  const ds=mdistractors(spec,ans,rng);
+  const opts=shuffle([ans].concat(ds),rng);
+  const key=opts.findIndex(function(f){return msig(f)===msig(ans);});
+  return {id:id,sec:'matrix',type:'matrix',stem:'Which figure completes the grid?',spec:spec,grid:grid.slice(0,8),countVaries:mvaries(spec,'count'),opts:opts,key:key,a:1.2,b:b,c:1/6,why:mdescribe(spec)};
+}
+
+const VOC=[
+  [['frugal','Careful with money',['Quick to anger','Easily amused','Physically weak','Slow to decide']],
+   ['candid','Honest and direct',['Hidden from view','Easily embarrassed','Very polite','Slightly confused']],
+   ['mundane','Ordinary and everyday',['Exciting and dangerous','Very expensive','Deeply emotional','Hard to find']],
+   ['diligent','Hardworking and careful',['Easily distracted','Rather bitter','Quick to leave','Strongly opposed']],
+   ['obsolete','No longer in use',['Newly invented','Very powerful','Slightly broken','Brightly colored']],
+   ['lucid','Clear and easy to understand',['Dim and unclear','Wildly exaggerated','Strangely quiet','Easily broken']]],
+  [['pernicious','Gradually and seriously harmful',['Wildly popular','Mildly annoying','Overly ambitious','Strictly fair']],
+   ['ubiquitous','Found everywhere',['Extremely rare','Very old','Hard to understand','Unusually loud']],
+   ['ephemeral','Lasting a very short time',['Enormous in size','Extremely old','Difficult to explain','Brightly colored']],
+   ['pragmatic','Practical and focused on what works',['Dreamy and idealistic','Easily offended','Fond of tradition','Extremely generous']],
+   ['austere','Plain and severe',['Lavish and ornate','Cheerful and warm','Loud and crowded','Fast and efficient']],
+   ['gregarious','Sociable and fond of company',['Quiet and withdrawn','Careful with money','Easily frightened','Strongly opinionated']]],
+  [['sanguine','Cheerfully optimistic',['Quietly angry','Easily tired','Deeply suspicious','Carefully organized']],
+   ['laconic','Using very few words',['Easily angered','Full of energy','Fond of travel','Quietly sad']],
+   ['ostentatious','Showy in a way meant to impress',['Quietly modest','Very old-fashioned','Needlessly cautious','Generous with money']],
+   ['capricious','Unpredictably changeable',['Strictly consistent','Deeply thoughtful','Slow to act','Fond of animals']],
+   ['taciturn','Habitually silent',['Fond of long speeches','Easily excited','Quick to forgive','Hard to impress']]],
+  [['recalcitrant','Stubbornly resistant to control',['Eager to please','Prone to repeating','Quick to forgive','Hard to see']],
+   ['obdurate','Stubbornly unyielding',['Politely distant','Eagerly generous','Gently persuasive','Barely visible']],
+   ['intransigent','Refusing to compromise',['Easily confused','Gently flexible','Quietly proud','Overly cautious']],
+   ['truculent','Eager to argue or fight',['Quietly sorrowful','Needlessly formal','Strikingly beautiful','Slow to anger']],
+   ['parsimonious','Extremely unwilling to spend',['Very talkative','Easily fooled','Deeply religious','Overly dramatic']]],
+  [['perspicacious','Having keen insight',['Sweating heavily','Overly talkative','Easily persuaded','Sharply critical']],
+   ['inimical','Hostile or harmful',['Friendly and warm','Unimportant','Lasting a long time','Hard to believe']],
+   ['pusillanimous','Cowardly and timid',['Overly proud','Extremely generous','Quick-witted','Unusually small']],
+   ['recondite','Little known and hard to grasp',['Lately fashionable','Easily repeated','Openly hostile','Tightly packed']],
+   ['perfidious','Deceitful and disloyal',['Boldly honest','Easily bored','Very fragile','Deeply grateful']]]
+];
+const ANA=[
+  [['Barometer is to air pressure as odometer is to …','Distance traveled',['Speed','Fuel level','Engine heat','Direction'],'A barometer measures air pressure; an odometer measures distance traveled.'],
+   ['Thermometer is to temperature as compass is to …','Direction',['Distance','Weather','Magnetism','Map'],'A thermometer measures temperature; a compass shows direction.'],
+   ['Ruler is to length as scale is to …','Weight',['Height','Color','Price','Speed'],'A ruler measures length; a scale measures weight.'],
+   ['Telescope is to distant objects as microscope is to …','Tiny objects',['Bright objects','Moving objects','Heavy objects','Hidden objects'],'A telescope helps you see far-away things; a microscope helps you see very small things.']],
+  [['Verbose is to concise as opaque is to …','Transparent',['Dark','Thick','Solid','Hidden'],'Verbose and concise are opposites, and so are opaque and transparent.'],
+   ['Expand is to contract as ascend is to …','Descend',['Climb','Rise','Reach','Stop'],'Expand and contract are opposites, and so are ascend and descend.'],
+   ['Ancient is to modern as fragile is to …','Sturdy',['Delicate','Broken','Light','Old'],'Ancient and modern are opposites, and so are fragile and sturdy.'],
+   ['Generous is to stingy as bold is to …','Timid',['Brave','Loud','Rude','Strong'],'Generous and stingy are opposites, and so are bold and timid.']],
+  [['Benevolent is to malevolent as lavish is to …','Meager',['Wealthy','Generous','Costly','Quiet'],'Benevolent and malevolent are opposites. The opposite of lavish (abundant, extravagant) is meager.'],
+   ['Reluctant is to eager as scarce is to …','Abundant',['Valuable','Rare','Expensive','Hidden'],'Reluctant and eager are opposites. The opposite of scarce is abundant.'],
+   ['Gregarious is to reclusive as lucid is to …','Confused',['Clear','Bright','Calm','Wise'],'Gregarious and reclusive are opposites. The opposite of lucid (clear-minded) is confused.'],
+   ['Frugal is to extravagant as candid is to …','Evasive',['Honest','Polite','Careful','Open'],'Frugal and extravagant are opposites. The opposite of candid (frank) is evasive.']],
+  [['Prologue is to epilogue as overture is to …','Finale',['Opera','Intermission','Rehearsal','Melody'],'A prologue opens a story and an epilogue closes it. An overture opens a musical work and a finale closes it.'],
+   ['Annual is to perennial as temporary is to …','Permanent',['Brief','Seasonal','Recurring','Ancient'],'An annual plant lasts one season while a perennial lasts for years. Likewise, temporary means short-lived and its opposite is permanent.'],
+   ['Spark is to blaze as trickle is to …','Flood',['River','Rainfall','Drought','Bucket'],'A spark is the small version of a blaze, and a trickle is the small version of a flood.'],
+   ['Skeptic is to doubt as zealot is to …','Fervor',['Calm','Evidence','Silence','Compromise'],'A skeptic is defined by doubt and a zealot by intense fervor.']]
+];
+const SYL=[['painters','dreamers','accountants'],['poets','readers','bored people'],['pilots','trained people','careless people'],['nurses','caregivers','cruel people'],['gardeners','early risers','late sleepers'],['chess players','planners','impulsive people']];
+const LNAMES=[['Ava','Ben','Cal'],['Dana','Eli','Fay'],['Gus','Hana','Ian'],['Jo','Kim','Lee'],['Mia','Noah','Omar']];
+
+function gVocab(tier,pool,id,b,rng){
+  const e=take(pool[tier],rng);
+  const w=e[0];
+  return txt(id,'verbal','Choose the word or phrase closest in meaning to “'+w+'”.',[e[1]].concat(e[2]),b,1.0,0.2,w.charAt(0).toUpperCase()+w.slice(1)+' means '+e[1].charAt(0).toLowerCase()+e[1].slice(1)+'.');
+}
+function gAna(tier,pool,id,b,rng){
+  const e=take(pool[tier],rng);
+  return txt(id,'verbal',e[0],[e[1]].concat(e[2]),b,1.0,0.2,e[3]);
+}
+function gSyl(id,b,rng){
+  const t=pick(SYL,rng);
+  return txt(id,'verbal','All '+t[0]+' are '+t[1]+'. No '+t[1]+' are '+t[2]+'. Which statement must be true?',['No '+t[0]+' are '+t[2]+'.','Some '+t[0]+' are '+t[2]+'.','All '+t[2]+' are '+t[0]+'.','All '+t[1]+' are '+t[0]+'.'],b,1.0,0.25,t[0].charAt(0).toUpperCase()+t[0].slice(1)+' sit inside the group of '+t[1]+', and '+t[1]+' and '+t[2]+' do not overlap, so '+t[0]+' and '+t[2]+' do not overlap.');
+}
+function subsetLabel(sub,nm){
+  const n=sub.map(function(i){return nm[i];});
+  if(n.length===0)return 'None of them';
+  if(n.length===1)return 'Only '+n[0];
+  if(n.length===2)return n[0]+' and '+n[1];
+  return 'All three';
+}
+function gLiars(id,b,rng){
+  for(let tries=0;tries<2000;tries++){
+    const nm=pick(LNAMES,rng);
+    const st=[];
+    for(let i=0;i<3;i++){const o=[0,1,2].filter(function(x){return x!==i;});shuffle(o,rng);st.push({kind:Math.floor(rng()*4),j:o[0],k:o[1]});}
+    const truth=function(s,T){return [!T[s.j],T[s.j],(!T[s.j]&&!T[s.k]),(T[s.j]&&T[s.k])][s.kind];};
+    const sols=[];
+    for(let m=0;m<8;m++){const T=[!!(m&1),!!(m&2),!!(m&4)];if(st.every(function(s,i){return T[i]===truth(s,T);}))sols.push(T);}
+    if(sols.length!==1)continue;
+    if(!st.some(function(s){return s.kind>=2;}))continue;
+    const q=st.map(function(s){return ['“'+nm[s.j]+' is lying.”','“'+nm[s.j]+' is telling the truth.”','“'+nm[s.j]+' and '+nm[s.k]+' are both lying.”','“'+nm[s.j]+' and '+nm[s.k]+' are both telling the truth.”'][s.kind];});
+    const subs=[];
+    for(let m=0;m<8;m++){const sub=[];for(let i=0;i<3;i++)if(m&(1<<i))sub.push(i);subs.push(sub);}
+    const sol=sols[0],solKey=sol.map(function(v,i){return v?i:-1;}).filter(function(x){return x>=0;});
+    const correct=subsetLabel(solKey,nm);
+    const others=shuffle(subs.map(function(s){return subsetLabel(s,nm);}).filter(function(l){return l!==correct;}),rng).slice(0,3);
+    const stem=nm[0]+' says: '+q[0]+' '+nm[1]+' says: '+q[1]+' '+nm[2]+' says: '+q[2]+' Each person either always tells the truth or always lies. Who is telling the truth?';
+    return txt(id,'verbal',stem,[correct].concat(others),b,1.0,0.25,'Test each possible set of truth-tellers against all three statements. Only one set fits every statement: '+correct.toLowerCase().replace(/^only /,'only ')+'.');
+  }
+  return null;
+}
+function gKnights(id,b,rng){
+  const NK=['A','B'];
+  for(let tries=0;tries<2000;tries++){
+    const speakers=rng()<0.5?[0]:[0,1];
+    const st=speakers.map(function(s){return {s:s,kind:Math.floor(rng()*7)};});
+    const truth=function(x,K){const s=x.s,o=1-x.s;return [!K[s]&&!K[o],!K[s]||!K[o],K[s]&&K[o],!K[o],K[o],K[s]===K[o],K[s]!==K[o]][x.kind];};
+    const sols=[];
+    for(let m=0;m<4;m++){const K=[!!(m&1),!!(m&2)];if(st.every(function(x){return K[x.s]===truth(x,K);}))sols.push(K);}
+    if(sols.length!==1)continue;
+    const text=st.map(function(x){const o=NK[1-x.s];return NK[x.s]+' says: “'+['We are both knaves.','At least one of us is a knave.','We are both knights.',o+' is a knave.',o+' is a knight.','We are the same type.','We are different types.'][x.kind]+'”';}).join(' ');
+    const lab=function(K){return K[0]&&K[1]?'Both are knights':(!K[0]&&!K[1])?'Both are knaves':K[0]?'A is a knight and B is a knave':'A is a knave and B is a knight';};
+    const all=['Both are knights','Both are knaves','A is a knight and B is a knave','A is a knave and B is a knight'];
+    const correct=lab(sols[0]);
+    return txt(id,'verbal','On an island, knights always tell the truth and knaves always lie. You meet two islanders, A and B. '+text+' What are A and B?',[correct].concat(all.filter(function(l){return l!==correct;})),b,1.0,0.25,'Try each of the four possibilities. Only one makes every statement agree with the type of the person who said it: '+correct.charAt(0).toLowerCase()+correct.slice(1)+'.');
+  }
+  return null;
+}
+
+function gaps(a){return a.slice(1).map(function(x,i){return x-a[i];});}
+function gQuant(slot,rng,id,b){
+  const N=function(stem,ans,why,tol,seq){return num(id,'quant',stem,ans,b,why,tol,seq);};
+  const Q='What number comes next?';
+  if(slot===0){const s=3+Math.floor(rng()*13),d=3+Math.floor(rng()*7);return N(Q,s+4*d,'Add '+d+' each time.',0,[s,s+d,s+2*d,s+3*d].join(', ')+', ?');}
+  if(slot===1){
+    let p,pc;do{p=pick([40,60,80,120,150,200,250],rng);pc=pick([10,20,25,30,40,50],rng);}while((p*pc)%100!==0);
+    const it=pick(['jacket','pair of shoes','backpack','lamp','coat','bicycle helmet'],rng),off=p*pc/100;
+    return N('A '+it+' normally costs $'+p+' and is on sale for '+pc+'% off. What is the sale price in dollars?',p-off,pc+'% of '+p+' is '+off+', so the price is '+(p-off)+'.');
+  }
+  if(slot===2){
+    const n0=pick([1,2],rng),kind=pick(['sq','sqn'],rng),c=kind==='sq'?pick([1,2,3,-1],rng):pick([1,2],rng);
+    const f=function(n){return kind==='sq'?n*n+c:n*n+n+c;};
+    const t=[];for(let k=0;k<5;k++)t.push(f(n0+k));
+    const ans=f(n0+5),ng=ans-t[4];
+    return N(Q,ans,'The gaps are '+gaps(t).join(', ')+', growing by 2 each time, so the next gap is '+ng+' and '+t[4]+' + '+ng+' = '+ans+'.',0,t.join(', ')+', ?');
+  }
+  if(slot===3){
+    let s,g0;do{s=1+Math.floor(rng()*6);g0=pick([1,2,3],rng);}while(s===g0);
+    const t=[s];let g=g0;for(let k=0;k<5;k++){t.push(t[t.length-1]+g);g*=2;}
+    const shown=t.slice(0,5);
+    return N(Q,t[5],'The gaps double: '+gaps(shown).join(', ')+', so the next gap is '+(16*g0)+' and '+t[4]+' + '+(16*g0)+' = '+t[5]+'.',0,shown.join(', ')+', ?');
+  }
+  if(slot===4){
+    let a,bb;do{a=3+Math.floor(rng()*28);bb=3+Math.floor(rng()*28);}while(a===bb||(a*bb)%(a+bb)!==0||a*bb/(a+bb)<2||a*bb/(a+bb)>15);
+    const T=a*bb/(a+bb);
+    return N('Pipe A can fill a tank in '+a+' hours. Pipe B can fill the same tank in '+bb+' hours. With both pipes open, how many hours does it take to fill the tank?',T,'Per hour they fill 1/'+a+' + 1/'+bb+' = 1/'+T+' of the tank, so it takes '+T+' hours.');
+  }
+  if(slot===5){
+    let p,u,mid,fin,up;
+    do{p=5*(4+Math.floor(rng()*37));u=pick([10,20,25],rng);up=rng()<0.5;mid=up?p*(100+u)/100:p*(100-u)/100;fin=up?mid*(100-u)/100:mid*(100+u)/100;}while(!Number.isInteger(mid)||!Number.isInteger(fin));
+    const f1=String((100+u)/100),f2=String((100-u)/100);
+    return N('A price of $'+p+' is '+(up?'raised':'lowered')+' by '+u+'%. The new price is then '+(up?'reduced':'raised')+' by '+u+'%. What is the final price in dollars?',fin,p+' x '+(up?f1:f2)+' = '+mid+', then '+mid+' x '+(up?f2:f1)+' = '+fin+'.');
+  }
+  if(slot===6){
+    let H,c,s,net,day;
+    for(let t=0;t<500;t++){
+      H=8+Math.floor(rng()*23);c=3+Math.floor(rng()*4);s=1+Math.floor(rng()*(c-1));net=c-s;
+      let pos=0;day=0;while(true){day++;if(pos+c>=H)break;pos+=net;}
+      if(net<=2&&day>=6&&day<=14)break;
+    }
+    const an=pick(['snail','frog','beetle'],rng),pl=pick(['well','pit','shaft'],rng);
+    return N('A '+an+' at the bottom of a '+H+' m '+pl+' climbs '+c+' m each day and slides back '+s+' m each night. On which day does it first reach the top?',day,'It nets '+net+' m per full day and night, so after '+(day-1)+' days it is at '+((day-1)*net)+' m. On day '+day+' it climbs '+c+' m and reaches the top.');
+  }
+  if(slot===7){
+    const r=pick([2,3],rng);
+    let a,bb;do{a=pick(r===2?[2,3,4,5]:[2,3,4],rng);bb=pick(r===2?[2,3,4,5]:[2,3,4],rng);}while(a===bb);
+    const t=[a,bb,a*r,bb*r,a*r*r,bb*r*r,a*r*r*r],ans=bb*r*r*r;
+    return N(Q,ans,'Two interleaved sequences each multiply by '+r+': '+a+', '+a*r+', '+a*r*r+', '+a*r*r*r+' and '+bb+', '+bb*r+', '+bb*r*r+', '+ans+'.',0,t.join(', ')+', ?');
+  }
+  if(slot===8){
+    const n0=pick([1,2,3],rng),ns=[0,1,2,3,4].map(function(k){return n0+2*k;}),t=ns.map(function(n){return n*(n+1);}),nn=n0+10;
+    return N(Q,nn*(nn+1),'Terms are '+ns.map(function(n){return n+'x'+(n+1);}).join(', ')+', so the next is '+nn+'x'+(nn+1)+' = '+(nn*(nn+1))+'.',0,t.join(', ')+', ?');
+  }
+  if(slot===9){
+    let r,bl,pct;
+    do{r=3+Math.floor(rng()*5);bl=3+Math.floor(rng()*6);pct=100*r*(r-1)/((r+bl)*(r+bl-1));}while(pct<2||Math.abs(pct-Math.floor(pct)-0.5)<0.15);
+    const R=Math.round(pct),Nn=r+bl;
+    return N('A bag holds '+r+' red and '+bl+' blue marbles. You draw two marbles without looking and without putting the first back. What is the chance, as a percentage rounded to the nearest whole number, that both are red?',R,'('+r+'/'+Nn+') x ('+(r-1)+'/'+(Nn-1)+') = '+(r*(r-1))+'/'+(Nn*(Nn-1))+', about '+pct.toFixed(1)+'%, which rounds to '+R+'.',0.5);
+  }
+  if(slot===10){
+    const G=[[1,2,4,7,11,16],[1,3,6,10,15,21],[2,3,5,8,12,17],[2,5,9,14,20,27]],g=pick(G,rng),s=1+Math.floor(rng()*4);
+    const t=[s];for(let k=0;k<6;k++)t.push(t[t.length-1]+g[k]);
+    const shown=t.slice(0,6);
+    return N(Q,t[6],'The gaps are '+g.slice(0,5).join(', ')+'. Those gaps grow by '+gaps(g.slice(0,5)).join(', ')+', so the next gap is '+g[5]+' and '+t[5]+' + '+g[5]+' = '+t[6]+'.',0,shown.join(', ')+', ?');
+  }
+  const m0=pick([1,2,3],rng),c=pick([0,-1],rng),six=rng()<0.5;
+  const cu=function(k){return Math.pow(m0+k,3);},sq=function(k){return Math.pow(m0+k,2)+c;};
+  const t=[cu(0),sq(0),cu(1),sq(1),cu(2),sq(2)];
+  let ans;
+  if(six){ans=cu(3);}else{t.push(cu(3));ans=sq(3);}
+  return N(Q,ans,'Odd positions are cubes ('+[0,1,2,3].map(cu).slice(0,six?4:4).join(', ')+') and even positions are squares'+(c?' minus 1':'')+' ('+[0,1,2,3].map(sq).join(', ')+'). The next number is '+ans+'.',0,t.join(', ')+', ?');
+}
+function gCube(slot,rng,id,b){
+  if(slot===0){const n=pick([4,5,6,7],rng);return num(id,'spatial','A '+n+' × '+n+' × '+n+' cube is painted red on all six faces, then cut into '+(n*n*n)+' equal small cubes. How many of the small cubes have exactly two red faces?',12*(n-2),b,'Only edge cubes that are not corners have exactly two painted faces. A cube has 12 edges, and each edge has '+n+' − 2 = '+(n-2)+' such cubes, so 12 x '+(n-2)+' = '+(12*(n-2))+'.');}
+  const n=pick([5,6,7],rng);
+  return num(id,'spatial','A '+n+' × '+n+' × '+n+' cube is painted red on all six faces, then cut into '+(n*n*n)+' equal small cubes. How many of the small cubes have exactly one red face?',6*(n-2)*(n-2),b,'Each face has a '+(n-2)+' × '+(n-2)+' block of cubes that are not on an edge, so 6 x '+((n-2)*(n-2))+' = '+(6*(n-2)*(n-2))+'.');
+}
+
+const genCache={};
+function genForm(seed){
+  if(genCache[seed])return genCache[seed];
+  const rng=mulberry32(seed*7919+13);
+  const out=[];
+  for(let t=1;t<=14;t++){const spec=genMatrixSpec(t,rng);out.push(matrixFromSpec(spec,MB[t-1],'M'+t,rng));}
+  const vp=VOC.map(function(p){return p.slice();}),ap=ANA.map(function(p){return p.slice();});
+  out.push(gVocab(0,vp,'V1',-1.5,rng));
+  out.push(gAna(0,ap,'V2',-0.9,rng));
+  out.push(gSyl('V3',-0.5,rng));
+  out.push(gAna(1,ap,'V4',-0.3,rng));
+  out.push(gVocab(1,vp,'V5',0.4,rng));
+  out.push(gAna(2,ap,'V6',0.6,rng));
+  out.push(gVocab(2,vp,'V7',0.8,rng));
+  out.push(gLiars('V8',0.9,rng));
+  out.push(gAna(3,ap,'V9',1.0,rng));
+  out.push(gVocab(3,vp,'V10',1.2,rng));
+  out.push(gKnights('V11',1.2,rng));
+  out.push(gVocab(4,vp,'V12',1.7,rng));
+  const QB=[-2.3,-1.8,-1.0,-0.3,-0.2,0.0,0.4,0.4,0.9,1.1,1.3,1.5];
+  for(let s=0;s<12;s++)out.push(gQuant(s,rng,'N'+(s+1),QB[s]));
+  const RP=[[5,4,-1.6,['m','m','m']],[6,4,-1.0,['m','m','m']],[6,5,-0.4,shuffle(['m','m','v'],rng)],[7,5,0.2,shuffle(['m','v','v'],rng)],[8,5,0.8,shuffle(['m','v','v'],rng)],[9,6,1.4,shuffle(['v','v','m'],rng)]];
+  RP.forEach(function(p,k){
+    let it=null;
+    for(let a=0;a<30&&!it;a++)it=buildRot(seed*977+k*131+a*7,p[0],p[1],p[3],p[2],'S'+(k+1));
+    out.push(it);
+  });
+  out.push(gCube(0,rng,'S7',0.2));
+  out.push(gCube(1,rng,'S8',0.9));
+  [[3,-1.8],[4,-1.1],[5,-0.4],[6,0.4],[7,1.2],[8,2.0]].forEach(function(s,i){out.push({id:'W'+(i+1),sec:'memory',type:'dig',len:s[0],a:0.8,b:s[1],c:0.02,why:'Backward digit span of length '+s[0]+'.'});});
+  out.forEach(function(i){i.form='G'+seed;});
+  genCache[seed]=out;
+  return out;
+}
+
+const mixCache={};
+function genMix(seed){
+  if(mixCache[seed])return mixCache[seed];
+  const rng=mulberry32(seed*104729+7);
+  const out=[];
+  for(let s=0;s<52;s++){
+    const sd=1+Math.floor(rng()*99999);
+    out.push(Object.assign({},genForm(sd)[s],{form:'X'+seed}));
+  }
+  mixCache[seed]=out;
+  return out;
+}
+
+</script>
+<script>
+(function(){
+'use strict';
+var KEY='iqtest_v1';
+var app=document.getElementById('app');
+var KEYF='iqtest_v1_lastform';
+var FORM='A',FLOW=[],STEPS=[];
+function setForm(f){
+  FORM=f;FLOW=ordered(f);STEPS=[{k:'intro'}];
+  SECTIONS.forEach(function(s){
+    STEPS.push({k:'sec',sec:s});
+    FLOW.filter(function(i){return i.sec===s.id;}).forEach(function(it){STEPS.push({k:'item',it:it});});
+  });
+  STEPS.push({k:'result'});
+}
+function lastForm(){try{return localStorage.getItem(KEYF);}catch(e){return null;}}
+function setLast(f){try{localStorage.setItem(KEYF,f);}catch(e){}}
+var KEYH='iqtest_v1_hist';
+function loadHist(){try{var h=JSON.parse(localStorage.getItem(KEYH)||'[]');return Array.isArray(h)?h:[];}catch(e){return [];}}
+function saveHist(h){try{localStorage.setItem(KEYH,JSON.stringify(h.slice(-50)));}catch(e){}}
+function usedSet(){var u={};loadHist().forEach(function(h){u[String(h.v)]=1;});var l=lastForm();if(l)u[l]=1;return u;}
+function defForm(){var u=usedSet(),n=1;while(u[String(n)])n++;return String(n);}
+function randForm(){var u=usedSet(),n,t=0;do{n=String(1+Math.floor(Math.random()*9999));t++;}while(u[n]&&t<50);return n;}
+function vlab(v){return /^X/.test(String(v))?'mix '+String(v).slice(1):'version '+v;}
+function vcap(v){var s=vlab(v);return s.charAt(0).toUpperCase()+s.slice(1);}
+function randMix(){return 'X'+(1+Math.floor(Math.random()*99999));}
+function parseVer(s){var t=String(s).trim().toUpperCase().replace(/^MIX\s*/,'X');if(t==='A'||t==='B')return t;if(/^X\d{1,5}$/.test(t)&&+t.slice(1)>=1)return 'X'+(+t.slice(1));if(/^\d{1,5}$/.test(t)&&+t>=1)return String(+t);return null;}
+function dstr(ts){try{return new Date(ts).toLocaleDateString(undefined,{month:'short',day:'numeric'});}catch(e){return '';}}
+var S={i:0,resp:{}};
+var pf=defForm();
+var timers=[];
+var t0=0;
+
+function load(){try{var r=localStorage.getItem(KEY);if(r){var o=JSON.parse(r);if(o&&typeof o.i==='number'&&o.resp)return o;}}catch(e){}return null;}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function wipe(){try{localStorage.removeItem(KEY);}catch(e){}}
+function clearTimers(){timers.forEach(function(t){clearTimeout(t);});timers=[];}
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function fmt(ms){var s=Math.round(ms/1000),m=Math.floor(s/60);return m+':'+String(s%60).padStart(2,'0');}
+function go(n){S.i=n;save();render();window.scrollTo(0,0);}
+function itemNo(it){return FLOW.indexOf(it)+1;}
+
+function figSVG(f,cv,px){
+  var R=[9,14,19],r=cv?9:R[f.size],n=f.count+1;
+  var P=n===1?[[30,30]]:n===2?[[20,30],[40,30]]:[[30,19],[20,41],[40,41]];
+  var fill=f.fill===0?'none':'var(--ink)',fo=f.fill===1?' fill-opacity="0.28"':'';
+  var s='<svg viewBox="0 0 60 60" width="'+px+'" height="'+px+'" aria-hidden="true">';
+  P.forEach(function(p){
+    var x=p[0],y=p[1],a='fill="'+fill+'"'+fo+' stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round"';
+    if(f.shape===0)s+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" '+a+'/>';
+    else if(f.shape===1)s+='<polygon points="'+x+','+(y-1.1*r)+' '+(x+r)+','+(y+0.8*r)+' '+(x-r)+','+(y+0.8*r)+'" '+a+'/>';
+    else s+='<rect x="'+(x-0.88*r)+'" y="'+(y-0.88*r)+'" width="'+(1.76*r)+'" height="'+(1.76*r)+'" '+a+'/>';
+  });
+  if(f.mark)s+='<circle cx="9" cy="9" r="3.5" fill="var(--ink)"/>';
+  return s+'</svg>';
+}
+function cellsSVG(cells,G,px){
+  var u=px/G,e=extent(cells),ox=(G-e[0])/2,oy=(G-e[1])/2;
+  var s='<svg viewBox="0 0 '+px+' '+px+'" width="'+px+'" height="'+px+'" aria-hidden="true">';
+  cells.forEach(function(c){s+='<rect x="'+((c[0]+ox)*u+1)+'" y="'+((c[1]+oy)*u+1)+'" width="'+(u-2)+'" height="'+(u-2)+'" rx="2" fill="var(--ink)"/>';});
+  return s+'</svg>';
+}
+
+function header(it){
+  var no=itemNo(it),sec=SECTIONS.filter(function(s){return s.id===it.sec;})[0];
+  return '<div class="hd"><span>Question '+no+' of '+FLOW.length+'</span><span>'+sec.name+' · <button class="lnk" id="rs">Start over</button></span></div><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="'+FLOW.length+'" aria-valuenow="'+(no-1)+'"><i style="width:'+Math.round((no-1)/FLOW.length*100)+'%"></i></div>';
+}
+
+function bindRs(){
+  var b=$('rs');if(!b)return;
+  b.onclick=function(){
+    var h=b.parentNode,orig=h.innerHTML;
+    h.innerHTML='Erase your answers and start over? <button class="lnk" id="rsy">Yes, start over</button> <button class="lnk" id="rsn">Keep going</button>';
+    $('rsy').onclick=function(){setLast(FORM);wipe();S={i:0,resp:{}};pf=defForm();setForm(pf);render();window.scrollTo(0,0);};
+    $('rsn').onclick=function(){h.innerHTML=orig;bindRs();};
+  };
+}
+function render(){
+  clearTimers();
+  var st=STEPS[S.i];
+  if(st.k==='intro')return renderIntro();
+  if(st.k==='sec')return renderSec(st.sec);
+  if(st.k==='result')return renderResult();
+  t0=Date.now();
+  var it=st.it;
+  if(it.type==='dig')return renderDig(it);
+  if(it.type==='num')return renderNum(it);
+  return renderChoice(it);
+}
+
+var clearArmed=false;
+function renderIntro(){
+  var saved=load();
+  var cont=saved&&saved.i>0&&saved.i<STEPS.length-1;
+  var hist=loadHist();
+  var histHtml='';
+  if(hist.length){
+    var recent=hist.slice().reverse().slice(0,8);
+    var avg=Math.round(hist.reduce(function(a,h){return a+h.iq;},0)/hist.length);
+    histHtml='<div class="card"><h2>Your results</h2><ul class="hl">'+recent.map(function(h){return '<li><span>'+esc(vcap(h.v))+' · '+dstr(h.d)+'</span><span class="hv">'+h.iq+(h.atCeil?'+':'')+' <span class="mut">('+h.lo+' to '+h.hi+')</span></span></li>';}).join('')+'</ul>'
+    +(hist.length>1?'<p>Average across '+hist.length+' attempts: <b>'+avg+'</b>. Different versions smooth out noise, but practice can nudge later scores up a little.</p>':'')
+    +'<p><button class="lnk" id="hclr">'+(clearArmed?'Click again to erase your history':'Clear history')+'</button></p></div>';
+  }
+  var verHtml=cont?'<p class="note">'+esc(vcap(saved.form||'A'))+' is in progress.</p>'
+    :'<div class="card"><h2>Version</h2><p>Each version has different questions at matched difficulty. You are set to <b>'+esc(vlab(pf))+'</b>. To take another, enter a number from 1 to 99999 (or A or B for the first two sets), or pick one at random. A mixed test draws each question from a different random version, at the same difficulty level and position as always.</p><div class="row"><label class="sr" for="vin">Version number</label><input id="vin" type="text" inputmode="numeric" autocomplete="off" placeholder="Version number"><button id="vgo">Use this version</button><button id="vrn">Random version</button><button id="vmx">Mix versions</button></div><p class="err" id="ver" role="alert"></p></div>';
+  app.innerHTML='<h1>IQ reasoning test</h1>'
+  +'<p class="lead">52 questions in five parts: matrix puzzles, verbal reasoning, number reasoning, spatial reasoning, and a digit memory task. Plan on 25 to 60 minutes. Questions within each part get harder as you go.</p>'
+  +'<div class="card"><h2>Before you start</h2><ul>'
+  +'<li>Take it in one sitting, somewhere quiet. Scratch paper is fine. No calculator, search, or AI help.</li>'
+  +'<li>There is no feedback until the end, and you cannot go back. Guess when unsure on multiple choice.</li>'
+  +'<li>Your progress is saved in this browser, so you can close the page and continue later.</li></ul></div>'
+  +'<div class="card"><h2>How the score works</h2><p>Each question counts according to how hard it is, and getting hard ones right moves your estimate more than getting easy ones right. The result is an estimate on the usual IQ scale (average 100, spread 15) with a likely range around it.</p>'
+  +'<p>I wrote and scored this test myself. Its difficulty settings are my own judgment, not measured on a large sample of people, so treat the result as an informed estimate and not a clinical IQ.</p></div>'
+  +verHtml
+  +'<div class="row">'+(cont?'<button class="pri" id="cont">Continue where you left off</button><button id="fresh">Start over</button>':'<button class="pri" id="start">Start '+esc(vlab(pf))+'</button>')+'</div>'
+  +histHtml;
+  var hc=$('hclr');
+  if(hc)hc.onclick=function(){if(!clearArmed){clearArmed=true;renderIntro();return;}clearArmed=false;try{localStorage.removeItem(KEYH);}catch(e){}renderIntro();};
+  if(cont){
+    $('cont').onclick=function(){S=saved;setForm(S.form||'A');go(S.i);};
+    $('fresh').onclick=function(){setLast(saved.form||'A');wipe();pf=defForm();renderIntro();};
+  }else{
+    $('start').onclick=function(){setForm(pf);setLast(pf);S={i:1,resp:{},form:pf};go(1);};
+    $('vgo').onclick=function(){var v=parseVer($('vin').value);if(!v){$('ver').textContent='Enter A, B, a number from 1 to 99999, or mix and a number.';return;}pf=v;renderIntro();};
+    $('vin').onkeydown=function(e){if(e.key==='Enter')$('vgo').click();};
+    $('vin').oninput=function(){$('ver').textContent='';};
+    $('vrn').onclick=function(){pf=randForm();renderIntro();};
+    $('vmx').onclick=function(){pf=randMix();renderIntro();};
+  }
+}
+
+function renderSec(sec){
+  var n=FLOW.filter(function(i){return i.sec===sec.id;}).length;
+  var idx=SECTIONS.indexOf(sec)+1;
+  app.innerHTML='<p class="eyebrow">Part '+idx+' of '+SECTIONS.length+' · '+n+' questions</p><h1>'+sec.name+'</h1><p class="lead">'+sec.blurb+'</p><div class="row"><button class="pri" id="go">Begin</button></div>'
+  +(idx>1?'<p class="note">This is a good place to take a short break. Your progress is saved.</p>':'');
+  $('go').onclick=function(){go(S.i+1);};
+}
+
+function advance(it,ok,extra){
+  var ms=Date.now()-t0;
+  S.resp[it.id]=Object.assign({ok:ok?1:0,ms:ms},extra||{});
+  go(S.i+1);
+}
+
+function renderChoice(it){
+  var order=shuffle(it.opts.map(function(_,i){return i;}),Math.random);
+  var sel=-1;
+  var stem='';
+  if(it.type==='matrix'){
+    stem='<p class="q">'+it.stem+'</p><div class="mgrid">';
+    it.grid.forEach(function(f){stem+='<div class="mcell">'+figSVG(f,it.countVaries,64)+'</div>';});
+    stem+='<div class="mcell q-cell"><span>?</span></div></div>';
+  }else if(it.type==='rot'){
+    stem='<p class="q">'+it.stem+'</p><div class="tgt"><span class="cap">Target</span><div class="mcell">'+cellsSVG(it.target,it.G,96)+'</div></div>';
+  }else stem='<p class="q txt">'+it.stem+'</p>';
+  var vis=it.type==='matrix'||it.type==='rot';
+  var opts=order.map(function(k,j){
+    var body=it.type==='matrix'?figSVG(it.opts[k],it.countVaries,64):it.type==='rot'?cellsSVG(it.opts[k],it.G,84):'<span>'+it.opts[k]+'</span>';
+    return '<button class="opt'+(vis?' vis':'')+'" data-j="'+j+'"><span class="lt">'+'ABCDEF'[j]+'</span>'+body+'</button>';
+  }).join('');
+  app.innerHTML=header(it)+stem+'<div class="'+(it.type==='matrix'?'og6':vis?'og4':'ogl')+'" role="group" aria-label="Answer choices">'+opts+'</div><div class="row"><button class="pri" id="nx">'+(S.i===STEPS.length-2?'See results':'Next')+'</button><span class="err" id="er" role="alert"></span></div>';
+  bindRs();
+  var btns=app.querySelectorAll('.opt');
+  Array.prototype.forEach.call(btns,function(b){b.onclick=function(){sel=+b.getAttribute('data-j');Array.prototype.forEach.call(btns,function(x){x.classList.toggle('sel',x===b);x.setAttribute('aria-pressed',x===b?'true':'false');});$('er').textContent='';};});
+  $('nx').onclick=function(){
+    if(sel<0){$('er').textContent='Choose an answer to continue.';return;}
+    advance(it,order[sel]===it.key);
+  };
+}
+
+function parseNum(v){var t=String(v).replace(/[,$%\s]/g,'');if(t===''||isNaN(Number(t)))return null;return Number(t);}
+function renderNum(it){
+  app.innerHTML=header(it)+'<p class="q txt">'+it.stem+'</p>'+(it.seq?'<p class="seq">'+it.seq+'</p>':'')
+  +'<div class="row"><label class="sr" for="ans">Your answer</label><input id="ans" type="text" inputmode="decimal" autocomplete="off" placeholder="Type a number"><button class="pri" id="nx">'+(S.i===STEPS.length-2?'See results':'Next')+'</button><button id="ns">Not sure</button></div><p class="err" id="er" role="alert"></p>';
+  bindRs();
+  var inp=$('ans');inp.focus();
+  function submit(){
+    var n=parseNum(inp.value);
+    if(n===null){$('er').textContent=inp.value.trim()===''?'Enter a number, or press Not sure.':'Enter just a number, like 24 or 13.5.';return;}
+    advance(it,Math.abs(n-it.ans)<=it.tol,{val:n});
+  }
+  $('nx').onclick=submit;
+  inp.onkeydown=function(e){if(e.key==='Enter')submit();};
+  inp.oninput=function(){$('er').textContent='';};
+  $('ns').onclick=function(){advance(it,false,{val:null});};
+}
+
+function renderDig(it){
+  var digs=[],prev=-1;
+  for(var i=0;i<it.len;i++){var d;do{d=Math.floor(Math.random()*10);}while(d===prev);digs.push(d);prev=d;}
+  app.innerHTML=header(it)+'<p class="q txt">Watch the digits. When they stop, type them in reverse order, last digit first. This round has '+it.len+' digits.</p><div class="digbox" id="db" aria-live="polite"><button class="pri" id="show">Show the digits</button></div>';
+  bindRs();
+  $('show').onclick=function(){
+    var db=$('db'),k=0;
+    db.innerHTML='<span class="dig">&nbsp;</span>';
+    function step(){
+      if(k>=digs.length){
+        db.innerHTML='<div class="row"><label class="sr" for="ans">Digits in reverse order</label><input id="ans" type="text" inputmode="numeric" autocomplete="off" placeholder="Digits in reverse order"><button class="pri" id="nx">'+(S.i===STEPS.length-2?'See results':'Next')+'</button></div><p class="err" id="er" role="alert"></p>';
+        var inp=$('ans');inp.focus();
+        var submit=function(){
+          var v=inp.value.replace(/\D/g,'');
+          if(v===''){$('er').textContent='Type the digits you remember.';return;}
+          advance(it,v===digs.slice().reverse().join(''),{digits:digs.join(''),val:v});
+        };
+        $('nx').onclick=submit;
+        inp.onkeydown=function(e){if(e.key==='Enter')submit();};
+        inp.oninput=function(){$('er').textContent='';};
+        t0=Date.now();
+        return;
+      }
+      db.innerHTML='<span class="dig">'+digs[k]+'</span>';
+      k++;
+      timers.push(setTimeout(function(){db.innerHTML='<span class="dig">&nbsp;</span>';timers.push(setTimeout(step,250));},900));
+    }
+    timers.push(setTimeout(step,500));
+  };
+}
+
+function bandOf(iq){
+  if(iq>=130)return 'Very high range';
+  if(iq>=120)return 'High range';
+  if(iq>=110)return 'High average';
+  if(iq>=90)return 'Average range';
+  if(iq>=80)return 'Low average';
+  if(iq>=70)return 'Low range';
+  return 'Very low range';
+}
+
+function renderResult(){
+  var sc=FLOW.map(function(it){var r=S.resp[it.id];return r&&r.ok?1:0;});
+  var est=estimate(FLOW,sc),r=iqFrom(est);
+  var CEIL=135;
+  var shown=Math.round(Math.min(r.iq,CEIL));
+  var atCeil=r.iq>=CEIL-2;
+  var lo=Math.max(50,Math.round(r.lo)),hi=Math.min(145,Math.round(r.hi));
+  var pct=Math.max(1,Math.min(99,Math.round(100*normCdf((shown-100)/15))));
+  var atFloor=r.iq<60;
+  function ord(n){var s=['th','st','nd','rd'],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0]);}
+  var right=sc.reduce(function(a,b){return a+b;},0);
+  var logTotal=FLOW.reduce(function(a,it){return a+((S.resp[it.id]&&S.resp[it.id].ms)||0);},0);
+  if(!S.logged){var hh=loadHist();hh.push({v:FORM,d:Date.now(),iq:shown,atCeil:atCeil,lo:lo,hi:hi,n:right,ms:logTotal});saveHist(hh);S.logged=1;save();}
+  var total=FLOW.reduce(function(a,it){return a+((S.resp[it.id]&&S.resp[it.id].ms)||0);},0);
+  var fast=FLOW.filter(function(it){return it.type!=='dig'&&S.resp[it.id]&&S.resp[it.id].ms<2500;}).length;
+  var nonDig=FLOW.filter(function(it){return it.type!=='dig';}).length;
+  var rows=SECTIONS.map(function(s){
+    var its=FLOW.filter(function(i){return i.sec===s.id;});
+    var got=its.reduce(function(a,it){return a+(S.resp[it.id]&&S.resp[it.id].ok?1:0);},0);
+    var act=got/its.length*100;
+    var exp=its.reduce(function(a,it){return a+pcorrect(it,est.theta);},0)/its.length*100;
+    var d=act-exp,tag=d>=15?'above':d<=-15?'below':'in line';
+    return '<div class="prow"><div class="plab"><span>'+s.name+'</span><span class="mut">'+got+' of '+its.length+'</span></div><div class="bar tall"><i style="width:'+Math.round(act)+'%"></i><b style="left:'+Math.round(exp)+'%" title="Expected for your overall level"></b></div><p class="ptag '+(tag==='above'?'up':tag==='below'?'dn':'')+'">'+(tag==='above'?'Above what your overall level predicts':tag==='below'?'Below what your overall level predicts':'In line with your overall level')+'</p></div>';
+  }).join('');
+  var missed=FLOW.filter(function(it,i){return !sc[i];}).map(function(it){
+    var ans=it.type==='text'?it.opts[it.key]:it.type==='num'?String(it.ans):it.type==='dig'?'':'';
+    var given=S.resp[it.id];
+    var line='<details><summary>Question '+itemNo(it)+' · '+SECTIONS.filter(function(s){return s.id===it.sec;})[0].name+'</summary><div class="rv">';
+    if(it.type==='matrix')line+='<p>'+it.stem+' (grid puzzle)</p>';
+    else if(it.type==='rot')line+='<p>Shape rotation question.</p>';
+    else if(it.type==='dig')line+='<p>Digits shown: '+esc(given&&given.digits||'')+'. Reverse order: '+esc((given&&given.digits||'').split('').reverse().join(''))+'. You typed: '+esc(given&&given.val||'nothing')+'.</p>';
+    else line+='<p>'+it.stem+(it.seq?' '+it.seq:'')+'</p>';
+    if(ans)line+='<p><b>Answer:</b> '+esc(ans)+'</p>';
+    line+='<p>'+it.why+'</p></div></details>';
+    return line;
+  }).join('');
+  var warn='';
+  if(fast/nonDig>=0.2||total<15*60*1000)warn='<div class="card warn"><p><b>Pace check.</b> '+(fast/nonDig>=0.2?'About '+Math.round(fast/nonDig*100)+'% of your answers took under 2.5 seconds, which usually means guessing. ':'')+(total<15*60*1000?'You finished in under 15 minutes. ':'')+'If you rushed, this estimate will run low. Retaking after a break gives a fairer reading, though some questions will be familiar.</p></div>';
+  var summary='IQ reasoning test ('+vlab(FORM)+'): estimated IQ '+(atFloor?'under 60':shown+(atCeil?'+':''))+' (likely range '+lo+' to '+hi+'), '+right+' of '+FLOW.length+' correct, time '+fmt(total)+'.';
+  app.innerHTML='<p class="eyebrow">Your result · '+vlab(FORM)+'</p><div class="big"><span class="num">'+(atFloor?'under 60':shown+(atCeil?'+':''))+'</span><span class="band">'+bandOf(shown)+'</span></div>'
+  +'<div class="stats"><div><span class="k">Likely range (90%)</span><span class="v">'+lo+' to '+hi+'</span></div><div><span class="k">Percentile on this scale</span><span class="v">about '+ord(pct)+'</span></div><div><span class="k">Correct</span><span class="v">'+right+' of '+FLOW.length+'</span></div><div><span class="k">Time</span><span class="v">'+fmt(total)+'</span></div></div>'
+  +(atCeil?'<p class="note">You reached the ceiling of this test. The hardest questions top out near 135, so it cannot separate higher levels.</p>':'')
+  +warn
+  +'<h2>Profile by area</h2><p class="mut">The bar shows how many you got right. The tick marks how many someone at your overall level would be expected to get right. Each area has only 6 to 14 questions, so small gaps are noise.</p>'+rows
+  +'<div class="card"><h2>How much to trust this</h2><ul><li>The range is the honest answer. Even with 52 questions, scores like this carry several points of error either way, and the range also allows for my difficulty settings being imperfect.</li><li>Estimates for very high or very low performers are pulled toward 100, and the test cannot read above about 135.</li><li>Sleep, stress, distractions, and having seen similar puzzles before all move results. A supervised test such as the WAIS or Mensa\'s proctored test is the only way to get an official score.</li></ul></div>'
+  +(missed?'<h2>Questions you missed</h2><div class="rvl">'+missed+'</div>':'<h2>You answered every question correctly</h2>')
+  +'<div class="row"><button id="cp">Copy result summary</button><button id="re">Start over</button></div><p class="note" id="cpn" role="status">Start over lets you pick a new version, each with different questions at matched difficulty.</p>';
+  $('cp').onclick=function(){
+    try{navigator.clipboard.writeText(summary).then(function(){$('cpn').textContent='Copied.';},function(){$('cpn').textContent=summary;});}catch(e){$('cpn').textContent=summary;}
+  };
+  $('re').onclick=function(){setLast(FORM);wipe();S={i:0,resp:{}};pf=defForm();setForm(pf);render();window.scrollTo(0,0);};
+}
+
+var sv=load();
+if(sv){setForm(sv.form||'A');if(sv.i===STEPS.length-1)S=sv;}else setForm(pf);
+render();
+})();
+
+</script>
+<script>try{if('serviceWorker' in navigator&&/^https?:/.test(location.protocol)){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}}catch(e){}</script>
+</body>
+</html>
