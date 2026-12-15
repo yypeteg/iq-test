@@ -972,7 +972,7 @@ function renderResult(){
   function shareUrl(){
     var est2=atFloor?'under 60':shown+(atCeil?'+':'');
     var ans=FLOW.map(function(it,i){return it.id+':'+sc[i];}).join(' ');
-    var body=['IQ reasoning test result','','form: '+FORM,'estimate: '+est2,'range: '+lo+' to '+hi,'correct: '+right+' of '+FLOW.length,'time: '+fmt(total),'','answers (question id:1 for right, 0 for wrong):',ans,'','Nothing else is included. You can edit or delete any line before pressing Submit.'].join('\n');
+    var body=['IQ reasoning test result','','form: '+FORM,'estimate: '+est2,'range: '+lo+' to '+hi,'correct: '+right+' of '+FLOW.length,'time: '+fmt(total),'','answers (question id:1 for right, 0 for wrong):',ans,'','Nothing else is included. You can edit or delete any line before pressing Create.'].join('\n');
     var title='Result: IQ '+est2+' ('+lo+' to '+hi+') · '+vlab(FORM);
     return 'https://github.com/yypeteg/iq-test/issues/new?title='+encodeURIComponent(title)+'&body='+encodeURIComponent(body);
   }
@@ -983,7 +983,7 @@ function renderResult(){
   +'<h2>Profile by area</h2><p class="mut">The bar shows how many you got right. The tick marks how many someone at your overall level would be expected to get right. Each area has only 6 to 14 questions, so small gaps are noise.</p>'+rows
   +'<div class="card"><h2>How much to trust this</h2><ul><li>The range is the honest answer. Even with 52 questions, scores like this carry several points of error either way, and the range also allows for my difficulty settings being imperfect.</li><li>Estimates for very high or very low performers are pulled toward 100, and the test cannot read above about 135.</li><li>Sleep, stress, distractions, and having seen similar puzzles before all move results. A supervised test such as the WAIS or Mensa\'s proctored test is the only way to get an official score.</li></ul></div>'
   +(missed?'<h2>Questions you missed</h2><div class="rvl">'+missed+'</div>':'<h2>You answered every question correctly</h2>')
-  +'<div class="row"><button id="cp">Copy result summary</button><button id="sh">Share my result</button><button id="re">Start over</button></div><p class="note" id="cpn" role="status">Start over lets you pick a new version, each with different questions at matched difficulty.</p><p class="note">Sharing is optional. It opens a public GitHub issue pre-filled with your version, estimate, range, score, time, and which questions you got right or wrong, and nothing else. Nothing is sent unless you press Submit on GitHub, and you need a GitHub account to do that.</p>';
+  +'<div class="row"><button id="cp">Copy result summary</button><button id="sh">Share my result</button><button id="re">Start over</button></div><p class="note" id="cpn" role="status">Start over lets you pick a new version, each with different questions at matched difficulty.</p><p class="note">Sharing is optional. It opens a public GitHub issue pre-filled with your version, estimate, range, score, time, and which questions you got right or wrong, and nothing else. Nothing is sent unless you press Create on GitHub, and you need a GitHub account to do that.</p>';
   $('cp').onclick=function(){
     try{navigator.clipboard.writeText(summary).then(function(){$('cpn').textContent='Copied.';},function(){$('cpn').textContent=summary;});}catch(e){$('cpn').textContent=summary;}
   };
