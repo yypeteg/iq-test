@@ -815,9 +815,9 @@ function renderIntro(){
   +'<div class="card"><h2>How the score works</h2><p>Each question counts according to how hard it is, and getting hard ones right moves your estimate more than getting easy ones right. The result is an estimate on the usual IQ scale (average 100, spread 15) with a likely range around it.</p>'
   +'<p>I wrote and scored this test myself. Its difficulty settings are my own judgment, not measured on a large sample of people, so treat the result as an informed estimate and not a clinical IQ.</p></div>'
   +verHtml
-  +'<div class="card" id="resnote"><h2>Research use</h2><p>Your results are also used for research. When you finish, your result is sent automatically to the person who made this test, to check how well the questions work. That is your version, estimate and range, score, time, and which questions you got right or wrong. No name, email, or account is sent. By starting the test, you agree to this.</p></div>'
   +'<div class="row">'+(cont?'<button class="pri" id="cont">Continue where you left off</button><button id="fresh">Start over</button>':'<button class="pri" id="start">Start '+esc(vlab(pf))+'</button>')+'</div>'
-  +histHtml;
+  +histHtml
+  +'<p class="note" id="resnote">Results are collected anonymously for research purposes. By starting the test, you agree to this.</p>';
   var hc=$('hclr');
   if(hc)hc.onclick=function(){if(!clearArmed){clearArmed=true;renderIntro();return;}clearArmed=false;try{localStorage.removeItem(KEYH);}catch(e){}renderIntro();};
   if(cont){
@@ -993,15 +993,15 @@ function renderResult(){
     var body=new URLSearchParams();shareFields().forEach(function(x){body.append(x[2],x[1]);});
     fetch(GF,{method:'POST',mode:'no-cors',body:body}).then(function(){markSent();ok();},fail);
   }
-  function doneUi(msg){$('shc').innerHTML='<div class="card"><h2>Sent</h2><p>'+msg+'</p></div>';}
+  function doneUi(msg){$('shc').innerHTML='<div class="card"><h2>Thank you</h2><p>'+msg+'</p></div>';}
   function autoSend(){
-    $('shc').innerHTML='<p class="note" role="status">Sending your result for research...</p>';
-    postResult(function(){doneUi('Your result was sent for research, as described on the start screen. No name or email was included.');},function(){
+    $('shc').innerHTML='<p class="note" role="status">Recording your result...</p>';
+    postResult(function(){doneUi('Your result was recorded anonymously for research purposes.');},function(){
       $('shc').innerHTML='<div class="card"><p>Your result could not be sent just now, possibly because you are offline. <button class="lnk" id="shr">Try again</button></p></div>';
       $('shr').onclick=autoSend;
     });
   }
-  if(sentBefore())doneUi('Your result was already sent from this device, so it is not sent twice.');
+  if(sentBefore())doneUi('Your result was already recorded from this device.');
   else autoSend();
   $('re').onclick=function(){setLast(FORM);wipe();S={i:0,resp:{}};pf=defForm();setForm(pf);render();window.scrollTo(0,0);};
 }
