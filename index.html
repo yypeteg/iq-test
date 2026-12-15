@@ -983,15 +983,33 @@ function renderResult(){
   +'<h2>Profile by area</h2><p class="mut">The bar shows how many you got right. The tick marks how many someone at your overall level would be expected to get right. Each area has only 6 to 14 questions, so small gaps are noise.</p>'+rows
   +'<div class="card"><h2>How much to trust this</h2><ul><li>The range is the honest answer. Even with 52 questions, scores like this carry several points of error either way, and the range also allows for my difficulty settings being imperfect.</li><li>Estimates for very high or very low performers are pulled toward 100, and the test cannot read above about 135.</li><li>Sleep, stress, distractions, and having seen similar puzzles before all move results. A supervised test such as the WAIS or Mensa\'s proctored test is the only way to get an official score.</li></ul></div>'
   +(missed?'<h2>Questions you missed</h2><div class="rvl">'+missed+'</div>':'<h2>You answered every question correctly</h2>')
-  +'<div class="row"><button id="cp">Copy result summary</button><button id="sh">Share my result</button><button id="re">Start over</button></div><p class="note" id="cpn" role="status">Start over lets you pick a new version, each with different questions at matched difficulty.</p><p class="note">Sharing is optional. It opens a public GitHub issue pre-filled with your version, estimate, range, score, time, and which questions you got right or wrong, and nothing else. Nothing is sent unless you press Create on GitHub, and you need a GitHub account to do that.</p>';
+  +'<div class="row"><button id="cp">Copy result summary</button><button id="sh">Share my result</button><button id="re">Start over</button></div><p class="note" id="cpn" role="status">Start over lets you pick a new version, each with different questions at matched difficulty.</p><p class="note">Sharing is optional and needs no account. It sends your version, estimate, range, score, time, and which questions you got right or wrong to the person who made this test, and nothing else. You see exactly what will be sent first, and nothing goes unless you press Send.</p><div id="shc"></div>';
   $('cp').onclick=function(){
     try{navigator.clipboard.writeText(summary).then(function(){$('cpn').textContent='Copied.';},function(){$('cpn').textContent=summary;});}catch(e){$('cpn').textContent=summary;}
   };
+  var GF='https://docs.google.com/forms/d/e/1FAIpQLSf0ShncrIdgk3kwUij39m9nkUHfgeeOlKANurs2uRAQj2brmA/formResponse';
+  function shareFields(){
+    var est2=atFloor?'under 60':shown+(atCeil?'+':'');
+    var ans=FLOW.map(function(it,i){return it.id+':'+sc[i];}).join(' ');
+    return [['form',String(FORM),'entry.1726656401'],['estimate',est2,'entry.842592798'],['range',lo+' to '+hi,'entry.709629415'],['correct',right+' of '+FLOW.length,'entry.177681642'],['time',fmt(total),'entry.86197710'],['answers',ans,'entry.698402098']];
+  }
+  function sentBefore(){try{return localStorage.getItem('iqtest_v1_sent')===shareFields()[5][1]+'|'+FORM;}catch(e){return false;}}
+  function markSent(){try{localStorage.setItem('iqtest_v1_sent',shareFields()[5][1]+'|'+FORM);}catch(e){}}
+  function doneUi(){$('shc').innerHTML='<div class="card"><h2>Sent</h2><p>Thank you. Your result was sent.</p></div>';$('sh').textContent='Result sent';$('sh').disabled=true;}
   $('sh').onclick=function(){
-    var url=shareUrl(),w=null;
-    try{w=window.open(url,'_blank');}catch(e){}
-    if(w){try{w.opener=null;}catch(e){}}
-    else $('cpn').innerHTML='Your browser blocked the new tab. <a href="'+url+'" target="_blank" rel="noopener noreferrer">Open the GitHub page</a>.';
+    if(sentBefore()){doneUi();$('shc').innerHTML='<div class="card"><h2>Already sent</h2><p>This result was already sent from this device, so it is not sent twice.</p></div>';return;}
+    var f=shareFields();
+    $('shc').innerHTML='<div class="card"><h2>Send your result?</h2><p>This is everything that will be sent, and it goes to the person who made this test. No name, email, or account is included.</p><pre style="white-space:pre-wrap;word-break:break-word;font-size:13px;margin:10px 0">'+esc(f.map(function(x){return x[0]+': '+x[1];}).join('\n'))+'</pre><div class="row"><button class="pri" id="shy">Send</button><button id="shn">Cancel</button></div><p class="note" id="shm" role="status"></p></div>';
+    $('shc').scrollIntoView({block:'nearest'});
+    $('shn').onclick=function(){$('shc').innerHTML='';};
+    $('shy').onclick=function(){
+      $('shy').disabled=true;$('shn').disabled=true;$('shm').textContent='Sending...';
+      var body=new URLSearchParams();f.forEach(function(x){body.append(x[2],x[1]);});
+      fetch(GF,{method:'POST',mode:'no-cors',body:body}).then(function(){markSent();doneUi();},function(){
+        $('shy').disabled=false;$('shn').disabled=false;
+        $('shm').innerHTML='It could not be sent. Check your connection and press Send again, or <a href="'+shareUrl()+'" target="_blank" rel="noopener noreferrer">share it as a GitHub issue</a> instead.';
+      });
+    };
   };
   $('re').onclick=function(){setLast(FORM);wipe();S={i:0,resp:{}};pf=defForm();setForm(pf);render();window.scrollTo(0,0);};
 }
