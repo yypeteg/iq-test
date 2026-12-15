@@ -815,6 +815,7 @@ function renderIntro(){
   +'<div class="card"><h2>How the score works</h2><p>Each question counts according to how hard it is, and getting hard ones right moves your estimate more than getting easy ones right. The result is an estimate on the usual IQ scale (average 100, spread 15) with a likely range around it.</p>'
   +'<p>I wrote and scored this test myself. Its difficulty settings are my own judgment, not measured on a large sample of people, so treat the result as an informed estimate and not a clinical IQ.</p></div>'
   +verHtml
+  +'<div class="card" id="resnote"><h2>Research use</h2><p>Your results are also used for research. When you finish, your result is sent automatically to the person who made this test, to check how well the questions work. That is your version, estimate and range, score, time, and which questions you got right or wrong. No name, email, or account is sent. By starting the test, you agree to this.</p></div>'
   +'<div class="row">'+(cont?'<button class="pri" id="cont">Continue where you left off</button><button id="fresh">Start over</button>':'<button class="pri" id="start">Start '+esc(vlab(pf))+'</button>')+'</div>'
   +histHtml;
   var hc=$('hclr');
@@ -969,13 +970,6 @@ function renderResult(){
   var warn='';
   if(fast/nonDig>=0.2||total<15*60*1000)warn='<div class="card warn"><p><b>Pace check.</b> '+(fast/nonDig>=0.2?'About '+Math.round(fast/nonDig*100)+'% of your answers took under 2.5 seconds, which usually means guessing. ':'')+(total<15*60*1000?'You finished in under 15 minutes. ':'')+'If you rushed, this estimate will run low. Retaking after a break gives a fairer reading, though some questions will be familiar.</p></div>';
   var summary='IQ reasoning test ('+vlab(FORM)+'): estimated IQ '+(atFloor?'under 60':shown+(atCeil?'+':''))+' (likely range '+lo+' to '+hi+'), '+right+' of '+FLOW.length+' correct, time '+fmt(total)+'.';
-  function shareUrl(){
-    var est2=atFloor?'under 60':shown+(atCeil?'+':'');
-    var ans=FLOW.map(function(it,i){return it.id+':'+sc[i];}).join(' ');
-    var body=['IQ reasoning test result','','form: '+FORM,'estimate: '+est2,'range: '+lo+' to '+hi,'correct: '+right+' of '+FLOW.length,'time: '+fmt(total),'','answers (question id:1 for right, 0 for wrong):',ans,'','Nothing else is included. You can edit or delete any line before pressing Create.'].join('\n');
-    var title='Result: IQ '+est2+' ('+lo+' to '+hi+') · '+vlab(FORM);
-    return 'https://github.com/yypeteg/iq-test/issues/new?title='+encodeURIComponent(title)+'&body='+encodeURIComponent(body);
-  }
   app.innerHTML='<p class="eyebrow">Your result · '+vlab(FORM)+'</p><div class="big"><span class="num">'+(atFloor?'under 60':shown+(atCeil?'+':''))+'</span><span class="band">'+bandOf(shown)+'</span></div>'
   +'<div class="stats"><div><span class="k">Likely range (90%)</span><span class="v">'+lo+' to '+hi+'</span></div><div><span class="k">Percentile on this scale</span><span class="v">about '+ord(pct)+'</span></div><div><span class="k">Correct</span><span class="v">'+right+' of '+FLOW.length+'</span></div><div><span class="k">Time</span><span class="v">'+fmt(total)+'</span></div></div>'
   +(atCeil?'<p class="note">You reached the ceiling of this test. The hardest questions top out near 135, so it cannot separate higher levels.</p>':'')
@@ -983,7 +977,7 @@ function renderResult(){
   +'<h2>Profile by area</h2><p class="mut">The bar shows how many you got right. The tick marks how many someone at your overall level would be expected to get right. Each area has only 6 to 14 questions, so small gaps are noise.</p>'+rows
   +'<div class="card"><h2>How much to trust this</h2><ul><li>The range is the honest answer. Even with 52 questions, scores like this carry several points of error either way, and the range also allows for my difficulty settings being imperfect.</li><li>Estimates for very high or very low performers are pulled toward 100, and the test cannot read above about 135.</li><li>Sleep, stress, distractions, and having seen similar puzzles before all move results. A supervised test such as the WAIS or Mensa\'s proctored test is the only way to get an official score.</li></ul></div>'
   +(missed?'<h2>Questions you missed</h2><div class="rvl">'+missed+'</div>':'<h2>You answered every question correctly</h2>')
-  +'<div class="row"><button id="cp">Copy result summary</button><button id="sh">Share my result</button><button id="re">Start over</button></div><p class="note" id="cpn" role="status">Start over lets you pick a new version, each with different questions at matched difficulty.</p><p class="note">Sharing is optional and needs no account. It sends your version, estimate, range, score, time, and which questions you got right or wrong to the person who made this test, and nothing else. You see exactly what will be sent first, and nothing goes unless you press Send.</p><div id="shc"></div>';
+  +'<div class="row"><button id="cp">Copy result summary</button><button id="re">Start over</button></div><p class="note" id="cpn" role="status">Start over lets you pick a new version, each with different questions at matched difficulty.</p><div id="shc"></div>';
   $('cp').onclick=function(){
     try{navigator.clipboard.writeText(summary).then(function(){$('cpn').textContent='Copied.';},function(){$('cpn').textContent=summary;});}catch(e){$('cpn').textContent=summary;}
   };
@@ -995,22 +989,20 @@ function renderResult(){
   }
   function sentBefore(){try{return localStorage.getItem('iqtest_v1_sent')===shareFields()[5][1]+'|'+FORM;}catch(e){return false;}}
   function markSent(){try{localStorage.setItem('iqtest_v1_sent',shareFields()[5][1]+'|'+FORM);}catch(e){}}
-  function doneUi(){$('shc').innerHTML='<div class="card"><h2>Sent</h2><p>Thank you. Your result was sent.</p></div>';$('sh').textContent='Result sent';$('sh').disabled=true;}
-  $('sh').onclick=function(){
-    if(sentBefore()){doneUi();$('shc').innerHTML='<div class="card"><h2>Already sent</h2><p>This result was already sent from this device, so it is not sent twice.</p></div>';return;}
-    var f=shareFields();
-    $('shc').innerHTML='<div class="card"><h2>Send your result?</h2><p>This is everything that will be sent, and it goes to the person who made this test. No name, email, or account is included.</p><pre style="white-space:pre-wrap;word-break:break-word;font-size:13px;margin:10px 0">'+esc(f.map(function(x){return x[0]+': '+x[1];}).join('\n'))+'</pre><div class="row"><button class="pri" id="shy">Send</button><button id="shn">Cancel</button></div><p class="note" id="shm" role="status"></p></div>';
-    $('shc').scrollIntoView({block:'nearest'});
-    $('shn').onclick=function(){$('shc').innerHTML='';};
-    $('shy').onclick=function(){
-      $('shy').disabled=true;$('shn').disabled=true;$('shm').textContent='Sending...';
-      var body=new URLSearchParams();f.forEach(function(x){body.append(x[2],x[1]);});
-      fetch(GF,{method:'POST',mode:'no-cors',body:body}).then(function(){markSent();doneUi();},function(){
-        $('shy').disabled=false;$('shn').disabled=false;
-        $('shm').innerHTML='It could not be sent. Check your connection and press Send again, or <a href="'+shareUrl()+'" target="_blank" rel="noopener noreferrer">share it as a GitHub issue</a> instead.';
-      });
-    };
-  };
+  function postResult(ok,fail){
+    var body=new URLSearchParams();shareFields().forEach(function(x){body.append(x[2],x[1]);});
+    fetch(GF,{method:'POST',mode:'no-cors',body:body}).then(function(){markSent();ok();},fail);
+  }
+  function doneUi(msg){$('shc').innerHTML='<div class="card"><h2>Sent</h2><p>'+msg+'</p></div>';}
+  function autoSend(){
+    $('shc').innerHTML='<p class="note" role="status">Sending your result for research...</p>';
+    postResult(function(){doneUi('Your result was sent for research, as described on the start screen. No name or email was included.');},function(){
+      $('shc').innerHTML='<div class="card"><p>Your result could not be sent just now, possibly because you are offline. <button class="lnk" id="shr">Try again</button></p></div>';
+      $('shr').onclick=autoSend;
+    });
+  }
+  if(sentBefore())doneUi('Your result was already sent from this device, so it is not sent twice.');
+  else autoSend();
   $('re').onclick=function(){setLast(FORM);wipe();S={i:0,resp:{}};pf=defForm();setForm(pf);render();window.scrollTo(0,0);};
 }
 
