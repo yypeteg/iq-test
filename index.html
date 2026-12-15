@@ -969,6 +969,13 @@ function renderResult(){
   var warn='';
   if(fast/nonDig>=0.2||total<15*60*1000)warn='<div class="card warn"><p><b>Pace check.</b> '+(fast/nonDig>=0.2?'About '+Math.round(fast/nonDig*100)+'% of your answers took under 2.5 seconds, which usually means guessing. ':'')+(total<15*60*1000?'You finished in under 15 minutes. ':'')+'If you rushed, this estimate will run low. Retaking after a break gives a fairer reading, though some questions will be familiar.</p></div>';
   var summary='IQ reasoning test ('+vlab(FORM)+'): estimated IQ '+(atFloor?'under 60':shown+(atCeil?'+':''))+' (likely range '+lo+' to '+hi+'), '+right+' of '+FLOW.length+' correct, time '+fmt(total)+'.';
+  function shareUrl(){
+    var est2=atFloor?'under 60':shown+(atCeil?'+':'');
+    var ans=FLOW.map(function(it,i){return it.id+':'+sc[i];}).join(' ');
+    var body=['IQ reasoning test result','','form: '+FORM,'estimate: '+est2,'range: '+lo+' to '+hi,'correct: '+right+' of '+FLOW.length,'time: '+fmt(total),'','answers (question id:1 for right, 0 for wrong):',ans,'','Nothing else is included. You can edit or delete any line before pressing Submit.'].join('\n');
+    var title='Result: IQ '+est2+' ('+lo+' to '+hi+') · '+vlab(FORM);
+    return 'https://github.com/yypeteg/iq-test/issues/new?title='+encodeURIComponent(title)+'&body='+encodeURIComponent(body);
+  }
   app.innerHTML='<p class="eyebrow">Your result · '+vlab(FORM)+'</p><div class="big"><span class="num">'+(atFloor?'under 60':shown+(atCeil?'+':''))+'</span><span class="band">'+bandOf(shown)+'</span></div>'
   +'<div class="stats"><div><span class="k">Likely range (90%)</span><span class="v">'+lo+' to '+hi+'</span></div><div><span class="k">Percentile on this scale</span><span class="v">about '+ord(pct)+'</span></div><div><span class="k">Correct</span><span class="v">'+right+' of '+FLOW.length+'</span></div><div><span class="k">Time</span><span class="v">'+fmt(total)+'</span></div></div>'
   +(atCeil?'<p class="note">You reached the ceiling of this test. The hardest questions top out near 135, so it cannot separate higher levels.</p>':'')
@@ -976,9 +983,15 @@ function renderResult(){
   +'<h2>Profile by area</h2><p class="mut">The bar shows how many you got right. The tick marks how many someone at your overall level would be expected to get right. Each area has only 6 to 14 questions, so small gaps are noise.</p>'+rows
   +'<div class="card"><h2>How much to trust this</h2><ul><li>The range is the honest answer. Even with 52 questions, scores like this carry several points of error either way, and the range also allows for my difficulty settings being imperfect.</li><li>Estimates for very high or very low performers are pulled toward 100, and the test cannot read above about 135.</li><li>Sleep, stress, distractions, and having seen similar puzzles before all move results. A supervised test such as the WAIS or Mensa\'s proctored test is the only way to get an official score.</li></ul></div>'
   +(missed?'<h2>Questions you missed</h2><div class="rvl">'+missed+'</div>':'<h2>You answered every question correctly</h2>')
-  +'<div class="row"><button id="cp">Copy result summary</button><button id="re">Start over</button></div><p class="note" id="cpn" role="status">Start over lets you pick a new version, each with different questions at matched difficulty.</p>';
+  +'<div class="row"><button id="cp">Copy result summary</button><button id="sh">Share my result</button><button id="re">Start over</button></div><p class="note" id="cpn" role="status">Start over lets you pick a new version, each with different questions at matched difficulty.</p><p class="note">Sharing is optional. It opens a public GitHub issue pre-filled with your version, estimate, range, score, time, and which questions you got right or wrong, and nothing else. Nothing is sent unless you press Submit on GitHub, and you need a GitHub account to do that.</p>';
   $('cp').onclick=function(){
     try{navigator.clipboard.writeText(summary).then(function(){$('cpn').textContent='Copied.';},function(){$('cpn').textContent=summary;});}catch(e){$('cpn').textContent=summary;}
+  };
+  $('sh').onclick=function(){
+    var url=shareUrl(),w=null;
+    try{w=window.open(url,'_blank');}catch(e){}
+    if(w){try{w.opener=null;}catch(e){}}
+    else $('cpn').innerHTML='Your browser blocked the new tab. <a href="'+url+'" target="_blank" rel="noopener noreferrer">Open the GitHub page</a>.';
   };
   $('re').onclick=function(){setLast(FORM);wipe();S={i:0,resp:{}};pf=defForm();setForm(pf);render();window.scrollTo(0,0);};
 }
